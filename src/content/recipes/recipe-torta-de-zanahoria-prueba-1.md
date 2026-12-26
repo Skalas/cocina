@@ -5,6 +5,8 @@ created: '2026-05-19'
 updated: '2026-05-19'
 tags:
   - dessert
+image: /images/recipes/torta-de-zanahoria-prueba-1.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

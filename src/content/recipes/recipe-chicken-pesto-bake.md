@@ -12,6 +12,8 @@ originalCreator: '@jessespit'
 source: Instagram post
 originUrl: https://www.instagram.com/karastevensfitness/
 originType: creator
+image: /images/recipes/chicken-pesto-bake.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredients
     body: |-

@@ -8,6 +8,8 @@ tags:
   - high-protein
   - brownies
   - baking
+image: /images/recipes/super-fck-protein-brownies.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredients
     body: |-

@@ -11,6 +11,8 @@ creator: '@jamesbok / @mattwest_roadtoaesthetics'
 source: Instagram
 originUrl: https://www.instagram.com/jamesbok/
 originType: creator
+image: /images/recipes/2-minute-protein-brownie.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

@@ -12,6 +12,8 @@ tags:
   - baking
   - meal-prep
 creator: Recipe Reel
+image: /images/recipes/butternut-squash-chocolate-cake.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

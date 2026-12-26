@@ -12,6 +12,8 @@ creator: '@karastevensfitness'
 source: Instagram Reel
 originUrl: https://www.instagram.com/karastevensfitness/
 originType: creator
+image: /images/recipes/chicken-crust-pizza.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

@@ -8,6 +8,8 @@ updated: '2026-07-21'
 tags:
   - easy
   - high-protein
+image: /images/recipes/4-ingredient-protein-bagels.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredients (Makes 4 bagels)
     body: |-

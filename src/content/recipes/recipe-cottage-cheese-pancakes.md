@@ -12,6 +12,8 @@ creator: '@j.newtrition'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/Dg5xhypTj3m/
 originType: recipe
+image: /images/recipes/cottage-cheese-pancakes.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

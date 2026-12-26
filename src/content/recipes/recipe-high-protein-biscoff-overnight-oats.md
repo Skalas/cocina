@@ -13,6 +13,8 @@ creator: '@ajfoodie (Anna | high protein recipes • meal prep)'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/Df-uAv2oF5z/
 originType: recipe
+image: /images/recipes/high-protein-biscoff-overnight-oats.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

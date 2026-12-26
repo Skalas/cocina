@@ -14,6 +14,8 @@ originalCreator: '@laurennicole_la'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DN3Y0tDUj-r/
 originType: recipe
+image: /images/recipes/high-protein-berry-cheesecake.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes Originales
     body: |-

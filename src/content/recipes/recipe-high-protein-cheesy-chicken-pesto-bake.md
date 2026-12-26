@@ -10,6 +10,8 @@ tags:
   - easy
   - high-protein
 source: Reel de Instagram
+image: /images/recipes/high-protein-cheesy-chicken-pesto-bake.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes (Rinde 4 porciones)
     body: |-

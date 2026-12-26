@@ -8,6 +8,8 @@ tags:
   - easy
   - high-protein
 creator: '@thejosephabell via @mattwest_roadtoaesthetics'
+image: /images/recipes/the-french-toast-cloud.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredients
     body: |-

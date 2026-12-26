@@ -15,6 +15,8 @@ creator: '@dondaviking'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DXe6px-jnIX/
 originType: recipe
+image: /images/recipes/tres-huevazos-leche-en-polvo-pancito-saludable.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

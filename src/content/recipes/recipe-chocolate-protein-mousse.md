@@ -11,6 +11,8 @@ tags:
   - meal-prep
   - fitness
 source: Instagram Reel
+image: /images/recipes/chocolate-protein-mousse.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

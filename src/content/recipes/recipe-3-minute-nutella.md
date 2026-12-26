@@ -15,6 +15,8 @@ originalCreator: '@tastyiri_en'
 source: Instagram Reel
 originUrl: https://www.instagram.com/karastevensfitness/
 originType: creator
+image: /images/recipes/3-minute-nutella.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes Originales
     body: |-

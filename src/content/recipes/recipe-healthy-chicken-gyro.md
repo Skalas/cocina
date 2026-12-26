@@ -11,6 +11,8 @@ creator: '@noahperlofit'
 source: Instagram Reel
 originUrl: https://www.instagram.com/noahperlofit/
 originType: creator
+image: /images/recipes/healthy-chicken-gyro.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes para 2 wraps
     body: |-

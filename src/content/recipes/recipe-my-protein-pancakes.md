@@ -10,6 +10,8 @@ creator: '@sarahcattersoncoaching'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DGxuJymM86z/
 originType: recipe
+image: /images/recipes/my-protein-pancakes.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: >-

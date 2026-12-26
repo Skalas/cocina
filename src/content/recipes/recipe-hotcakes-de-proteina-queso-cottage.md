@@ -12,6 +12,8 @@ creator: '@fernandagilg'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DM_i64UvxUg/
 originType: recipe
+image: /images/recipes/hotcakes-de-proteina-queso-cottage.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

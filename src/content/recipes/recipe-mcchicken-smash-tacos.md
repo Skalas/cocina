@@ -11,6 +11,8 @@ creator: '@mattwest_roadtoaesthetics'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DPVktYNEeqG/
 originType: recipe
+image: /images/recipes/mcchicken-smash-tacos.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

@@ -13,6 +13,8 @@ creator: '@mattwest_roadtoaesthetics'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DYio-GBT8Do/?igsh=bHB3dWQzaGY2N2Zu
 originType: recipe
+image: /images/recipes/protein-passionfruit-cheesecake-bowl.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredients
     body: |-

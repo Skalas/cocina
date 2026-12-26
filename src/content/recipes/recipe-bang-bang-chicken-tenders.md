@@ -10,6 +10,8 @@ tags:
   - air-fryer
   - dinner
 source: Instagram
+image: /images/recipes/bang-bang-chicken-tenders.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredients
     body: |-

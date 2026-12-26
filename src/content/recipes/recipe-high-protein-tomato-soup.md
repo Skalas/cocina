@@ -11,6 +11,8 @@ creator: '@mattwest_roadtoaesthetics'
 source: Instagram Reel
 originUrl: https://www.instagram.com/mattwest_roadtoaesthetics/
 originType: creator
+image: /images/recipes/high-protein-tomato-soup.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

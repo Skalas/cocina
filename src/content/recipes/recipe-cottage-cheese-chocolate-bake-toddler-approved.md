@@ -12,6 +12,8 @@ originalCreator: '@thechefoutwest'
 source: Instagram Reel
 originUrl: https://www.instagram.com/taytay_xx/
 originType: creator
+image: /images/recipes/cottage-cheese-chocolate-bake-toddler-approved.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

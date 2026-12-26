@@ -16,6 +16,8 @@ creator: '@j.newtrition (crédito a @haydenrolfe_)'
 source: Instagram Reel
 originUrl: https://www.instagram.com/j.newtrition/
 originType: creator
+image: /images/recipes/frozen-mango-fluff.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

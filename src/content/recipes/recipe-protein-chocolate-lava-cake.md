@@ -13,6 +13,8 @@ creator: '@torinredpath'
 source: Instagram Reel
 originUrl: https://www.instagram.com/torinredpath/
 originType: creator
+image: /images/recipes/protein-chocolate-lava-cake.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

@@ -7,6 +7,8 @@ tags:
   - dessert
   - easy
   - high-protein
+image: /images/recipes/gooey-protein-banana-chocolate-cake-air-fryer.jpg
+imageKind: reference
 ingredients:
   - heading: Ingredients
     body: |-
