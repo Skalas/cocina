@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página no encontrada" description="Esta página no existe en el recetario." noindex>
+  <div class="container-prose py-20">
+    <p class="eyebrow font-mono tabular-nums">Error 404</p>
+    <h1 class="mt-3 font-display text-4xl font-extrabold text-[color:var(--text)]">Esta receta no está en el cuaderno</h1>
+    <p class="mt-4 font-serif text-lg text-[color:var(--text-muted)]">
+      Puede que el enlace haya cambiado. Busca en el recetario completo.
+    </p>
+    <a href="/" class="btn mt-8">← Ir al recetario</a>
+  </div>
+</BaseLayout>

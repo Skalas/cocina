@@ -1,0 +1,29 @@
+---
+import { renderSafeMarkdown } from '../lib/safe-markdown';
+import type { Recipe } from '../lib/recipes';
+
+interface Props {
+  adjustments: Recipe['data']['adjustments'];
+}
+
+const { adjustments } = Astro.props;
+const EMPTY_STATE = 'Sin ajustes propios todavía. Esta receta se cocina tal cual la referencia original.';
+---
+
+<section aria-labelledby="adjustments-title" class="ruled-panel p-5 sm:p-6">
+  <h2 id="adjustments-title" class="eyebrow">Ajustes y notas de cocina</h2>
+  {
+    adjustments.length > 0 ? (
+      <div class="mt-2 divide-y divide-[color:var(--border)]">
+        {adjustments.map(({ heading, body }) => (
+          <div class="py-4 last:pb-0">
+            <h3 class="font-display text-lg font-semibold text-[color:var(--text)]">{heading}</h3>
+            <div class="safe-md mt-1 font-serif leading-relaxed" set:html={renderSafeMarkdown(body)} />
+          </div>
+        ))}
+      </div>
+    ) : (
+      <p class="mt-3 font-serif text-[color:var(--text-muted)]">{EMPTY_STATE}</p>
+    )
+  }
+</section>

@@ -1,0 +1,35 @@
+{
+  "name": "cocina-skalas-me",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recetario personal de Miguel Escalante, construido con Astro",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "recipes:sync": "node scripts/sync-recipes.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3",
+    "js-yaml": "^4.3.1"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2",
+    "postcss-selector-parser": "^7.2.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.6.3"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
+  }
+}

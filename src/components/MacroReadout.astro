@@ -1,0 +1,43 @@
+---
+import { MACROS, hasValue, isApproximate, nutritionScopeLabel, type Recipe } from '../lib/recipes';
+
+interface Props {
+  data: Recipe['data'];
+}
+
+const { data } = Astro.props;
+const scope = `Valores ${nutritionScopeLabel(data.nutritionScope)}`;
+const DISCLAIMERS = {
+  source_provided: 'reportados por la receta original; no verificados de forma independiente.',
+  source_provided_approximate: 'aproximados según la receta original.',
+} as const;
+const disclaimer = data.nutritionBasis
+  ? DISCLAIMERS[data.nutritionBasis]
+  : 'aproximados; varían según marcas y porciones.';
+---
+
+<section aria-labelledby="macros-title">
+  <h2 id="macros-title" class="eyebrow">Información nutricional</h2>
+  <dl class="mt-3 grid grid-cols-2 border-l border-t border-[color:var(--border)] sm:grid-cols-4">
+    {
+      MACROS.map(({ key, label, unit }) => (
+        <div class="border-b border-r border-[color:var(--border)] p-4">
+          <dt class="text-xs text-[color:var(--text-muted)]">{label}</dt>
+          <dd class="mt-1 font-mono text-xl tabular-nums text-[color:var(--text)]">
+            {hasValue(data[key]) ? (
+              <>
+                {isApproximate(data) && '~'}
+                {data[key]}
+                <span class="ml-1 text-sm text-[color:var(--text-muted)]">{unit}</span>
+              </>
+            ) : (
+              <span class="text-[color:var(--text-muted)]">n/d</span>
+            )}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="mt-2 text-xs text-[color:var(--text-muted)]">{scope}, {disclaimer}</p>
+  {data.nutritionNote && <p class="mt-1 text-xs text-[color:var(--text-muted)]">{data.nutritionNote}</p>}
+</section>

@@ -1,0 +1,181 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OriginCard from '../components/OriginCard.astro';
+import MacroReadout from '../components/MacroReadout.astro';
+import AdjustmentsPanel from '../components/AdjustmentsPanel.astro';
+import { SITE } from '../consts';
+import { formatDate, hasAnyMacro, hasValue, recipeSlug, tagLabel, type Recipe } from '../lib/recipes';
+
+export const getStaticPaths = (async () => {
+  const recipes = await getCollection('recipes');
+  return recipes.map((recipe) => ({ params: { slug: recipeSlug(recipe.id) }, props: { recipe } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  recipe: Recipe;
+}
+
+const { recipe } = Astro.props;
+const { data } = recipe;
+const { Content } = await render(recipe);
+
+const meta = [
+  { label: 'Tiempo', value: hasValue(data.totalTime) ? String(data.totalTime) : undefined },
+  { label: 'Porciones', value: hasValue(data.servings) ? String(data.servings) : undefined },
+  { label: 'Actualizada', value: data.updated ? formatDate(data.updated) : undefined },
+].filter((item): item is { label: string; value: string } => Boolean(item.value));
+
+const nutrition = hasAnyMacro(data)
+  ? {
+      '@type': 'NutritionInformation',
+      ...(hasValue(data.calories) && { calories: `${data.calories} kcal` }),
+      ...(hasValue(data.protein) && { proteinContent: `${data.protein} g` }),
+      ...(hasValue(data.carbs) && { carbohydrateContent: `${data.carbs} g` }),
+      ...(hasValue(data.fat) && { fatContent: `${data.fat} g` }),
+    }
+  : undefined;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Recipe',
+  name: data.title,
+  description: data.description,
+  inLanguage: SITE.lang,
+  url: new URL(Astro.url.pathname, SITE.url).toString(),
+  author: { '@type': 'Person', name: SITE.author.name, url: SITE.author.url },
+  ...(data.created && { datePublished: data.created.toISOString().slice(0, 10) }),
+  ...(data.updated && { dateModified: data.updated.toISOString().slice(0, 10) }),
+  ...(data.tags.length > 0 && { keywords: data.tags.map(tagLabel).join(', ') }),
+  ...(hasValue(data.servings) && { recipeYield: String(data.servings) }),
+  ...(data.originUrl && { isBasedOn: data.originUrl }),
+  ...(nutrition && { nutrition }),
+};
+---
+
+<BaseLayout title={data.title} description={data.description} type="article" jsonLd={jsonLd}>
+  <article class="container-prose pt-6">
+    <a
+      href="/"
+      class="no-print inline-flex min-h-11 items-center text-sm no-underline text-[color:var(--text-muted)] hover:text-[color:var(--link)]"
+    >
+      ← Todas las recetas
+    </a>
+
+    <header class="mt-4">
+      {data.tags.length > 0 && <p class="eyebrow">{data.tags.map(tagLabel).join(' · ')}</p>}
+      <h1 class="mt-3 break-words font-display text-3xl font-extrabold leading-tight text-[color:var(--text)] sm:text-5xl">
+        {data.title}
+      </h1>
+      <p class="mt-4 font-serif text-lg leading-relaxed text-[color:var(--text-muted)]">{data.description}</p>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-[color:var(--border)] py-3">
+        {
+          meta.length > 0 && (
+            <dl class="flex flex-wrap gap-x-8 gap-y-2">
+              {meta.map(({ label, value }) => (
+                <div>
+                  <dt class="eyebrow">{label}</dt>
+                  <dd class="mt-0.5 font-mono text-sm tabular-nums text-[color:var(--text)]">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+        <button type="button" class="btn no-print" data-print>Imprimir</button>
+      </div>
+    </header>
+
+    <div class="mt-8 space-y-8">
+      <OriginCard data={data} />
+      {hasAnyMacro(data) && <MacroReadout data={data} />}
+
+      <section aria-labelledby="recipe-title">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="recipe-title" class="eyebrow">La receta</h2>
+          <button type="button" class="btn no-print hidden" data-ingredients-reset>
+            Desmarcar ingredientes (<span class="font-mono tabular-nums" data-ingredients-checked>0</span>)
+          </button>
+        </div>
+        <div
+          class="prose mt-4 max-w-none prose-headings:font-display prose-headings:text-[color:var(--text)] prose-p:text-[color:var(--text)] prose-li:text-[color:var(--text)] prose-strong:text-[color:var(--text)] prose-a:text-[color:var(--link)] prose-blockquote:text-[color:var(--text-muted)] prose-blockquote:border-[color:var(--border)] prose-hr:border-[color:var(--border)] prose-th:text-[color:var(--text)] prose-td:text-[color:var(--text)] prose-td:border-[color:var(--border)] prose-li:marker:text-[color:var(--text-muted)]"
+          data-recipe-body
+        >
+          <Content />
+        </div>
+      </section>
+
+      <AdjustmentsPanel adjustments={data.adjustments} />
+    </div>
+
+    <a
+      href="/"
+      class="no-print mt-12 inline-flex min-h-11 items-center text-sm no-underline text-[color:var(--text-muted)] hover:text-[color:var(--link)]"
+    >
+      ← Volver al recetario
+    </a>
+  </article>
+</BaseLayout>
+
+<script>
+  const INGREDIENTS_HEADING = /^(?:ingredientes|ingredients)\b/i;
+
+  function ingredientItems(body: HTMLElement): HTMLLIElement[] {
+    const items: HTMLLIElement[] = [];
+    let inIngredients = false;
+    for (const node of [...body.children]) {
+      if (node.tagName === 'H2') inIngredients = INGREDIENTS_HEADING.test(node.textContent?.trim() ?? '');
+      else if (inIngredients) items.push(...node.querySelectorAll('li'));
+    }
+    return items.filter((item) => !item.querySelector('ul, ol'));
+  }
+
+  function setupCookMode() {
+    const body = document.querySelector<HTMLElement>('[data-recipe-body]');
+    const reset = document.querySelector<HTMLButtonElement>('[data-ingredients-reset]');
+    const counter = document.querySelector<HTMLElement>('[data-ingredients-checked]');
+    if (!body) return;
+
+    const checks = ingredientItems(body).map((item) => {
+      const label = document.createElement('span');
+      label.className = 'ingredient-check';
+      label.setAttribute('role', 'checkbox');
+      label.setAttribute('aria-checked', 'false');
+      label.tabIndex = 0;
+      label.append(...item.childNodes);
+      item.append(label);
+      item.classList.add('has-check');
+      return label;
+    });
+
+    const update = () => {
+      const checked = checks.filter((check) => check.getAttribute('aria-checked') === 'true').length;
+      if (counter) counter.textContent = String(checked);
+      reset?.classList.toggle('hidden', checked === 0);
+    };
+    const toggle = (check: HTMLElement) => {
+      check.setAttribute('aria-checked', String(check.getAttribute('aria-checked') !== 'true'));
+      update();
+    };
+
+    for (const check of checks) {
+      check.addEventListener('click', (event) => {
+        if ((event.target as HTMLElement).closest('a')) return;
+        toggle(check);
+      });
+      check.addEventListener('keydown', (event) => {
+        if (event.key !== ' ' && event.key !== 'Enter') return;
+        event.preventDefault();
+        toggle(check);
+      });
+    }
+    reset?.addEventListener('click', () => {
+      for (const check of checks) check.setAttribute('aria-checked', 'false');
+      update();
+    });
+  }
+
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+  setupCookMode();
+</script>

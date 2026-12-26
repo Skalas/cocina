@@ -1,0 +1,31 @@
+---
+import { FOOTER_LINKS, SITE } from '../consts';
+
+const year = new Date().getFullYear();
+---
+
+<footer
+  data-site-footer
+  class="mt-24 border-t border-[color:var(--border)] py-10 text-sm text-[color:var(--text-muted)]"
+>
+  <div class="container-wide flex flex-col items-center justify-between gap-4 md:flex-row">
+    <p class="text-center md:text-left">
+      &copy; <span class="font-mono tabular-nums">{year}</span> {SITE.author.name} · {SITE.domain}
+    </p>
+    <ul class="flex items-center gap-4">
+      {
+        FOOTER_LINKS.map(({ label, href, rel }) => (
+          <li>
+            <a
+              href={href}
+              rel={rel}
+              class="inline-flex min-h-11 items-center px-2 no-underline text-[color:var(--text-muted)] transition-colors duration-150 hover:text-[color:var(--text)]"
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

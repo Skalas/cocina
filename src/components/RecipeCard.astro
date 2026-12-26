@@ -1,0 +1,65 @@
+---
+import { ADJUSTED_FILTER, TAG_FILTERS } from '../consts';
+import { foldForSearch, hasAdjustments, headlineMacro, recipePath, type Recipe } from '../lib/recipes';
+
+interface Props {
+  recipe: Recipe;
+}
+
+const { recipe } = Astro.props;
+const { data } = recipe;
+const searchText = foldForSearch(
+  [data.title, data.description, data.creator, data.originalCreator, data.source, ...data.tags, recipe.body]
+    .filter(Boolean)
+    .join(' '),
+);
+const isAdjusted = hasAdjustments(data);
+const filterIds = [
+  ...TAG_FILTERS.filter(({ tags }) => tags.some((tag) => data.tags.includes(tag))).map(({ id }) => id),
+  ...(isAdjusted ? [ADJUSTED_FILTER] : []),
+];
+const macro = headlineMacro(data);
+const attribution = [data.creator, data.source].filter(Boolean).join(' · ');
+const hasDirectOrigin = data.originType === 'recipe' && Boolean(data.originUrl);
+---
+
+<li class="recipe-card flex" data-recipe-card data-search={searchText} data-filters={filterIds.join(' ')}>
+  <article class="flex w-full min-w-0 flex-col p-5 sm:p-6">
+    <div class="flex min-h-6 flex-wrap items-center gap-2">
+      {isAdjusted && <span class="badge badge-accent">Con ajustes</span>}
+      {macro && <span class="badge normal-case tabular-nums">{macro}</span>}
+      {!isAdjusted && !macro && <span class="eyebrow">Receta</span>}
+    </div>
+
+    <h2 class="mt-4 font-display text-xl font-bold leading-tight text-[color:var(--text)]">
+      <a
+        href={recipePath(recipe.id)}
+        class="inline-flex min-h-11 items-center text-[color:var(--text)] no-underline hover:text-[color:var(--link)]"
+      >
+        {data.title}
+      </a>
+    </h2>
+    <p class="mb-6 mt-2 line-clamp-3 font-serif leading-relaxed text-[color:var(--text-muted)]">
+      {data.description}
+    </p>
+
+    <div
+      class="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[color:var(--border)] pt-3 text-xs text-[color:var(--text-muted)]"
+    >
+      <span class="min-w-0 break-words">{attribution || 'Receta personal'}</span>
+      {
+        hasDirectOrigin && (
+          <a
+            href={data.originUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center no-underline text-[color:var(--link)] hover:text-[color:var(--link-hover)]"
+            aria-label={`Ver la receta original de ${data.title} (se abre en otra pestaña)`}
+          >
+            Original ↗
+          </a>
+        )
+      }
+    </div>
+  </article>
+</li>

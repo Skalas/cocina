@@ -1,0 +1,45 @@
+---
+import { NAV, SITE } from '../consts';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header
+  data-site-nav
+  class="sticky top-0 z-40 border-b-[3px] border-[color:var(--accent-rule)] bg-[color:var(--header-bg)]"
+>
+  <nav aria-label="Principal" class="container-wide flex h-16 items-center justify-between gap-4">
+    <a
+      href="/"
+      class="inline-flex min-h-11 items-center font-display text-lg font-bold tracking-[-0.025em] no-underline text-[color:var(--header-text)] hover:text-[color:var(--accent-rule)]"
+      aria-label={`${SITE.title} · inicio`}
+    >
+      {SITE.title}
+    </a>
+
+    <ul class="flex items-center gap-1 text-sm sm:gap-3">
+      {
+        NAV.map(({ href, label, external }) => {
+          const isActive = !external && path === '/';
+          return (
+            <li>
+              <a
+                href={href}
+                rel={external ? 'noopener' : undefined}
+                aria-current={isActive ? 'page' : undefined}
+                class:list={[
+                  'inline-flex min-h-11 items-center px-2.5 no-underline transition-colors duration-150 ease-out active:scale-[0.97]',
+                  isActive
+                    ? 'font-semibold text-[color:var(--header-text)]'
+                    : 'text-[color:var(--header-muted)] hover:text-[color:var(--header-text)]',
+                ]}
+              >
+                {label}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,46 @@
+---
+import type { Recipe } from '../lib/recipes';
+
+interface Props {
+  data: Recipe['data'];
+}
+
+const { data } = Astro.props;
+const rows = [
+  { label: 'Creador', value: data.creator },
+  { label: 'Receta base', value: data.originalCreator },
+  { label: 'Fuente', value: data.source },
+].filter((row): row is { label: string; value: string } => Boolean(row.value));
+const linkLabel = data.originType === 'recipe' ? 'Ver receta original ↗' : 'Ver perfil del creador ↗';
+---
+
+<section aria-labelledby="origin-title" class="hairline-box bg-[color:var(--surface)] p-5 sm:p-6">
+  <h2 id="origin-title" class="eyebrow">Referencia original</h2>
+  {
+    rows.length > 0 ? (
+      <dl class="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-3">
+        {rows.map(({ label, value }) => (
+          <div class="min-w-0">
+            <dt class="text-xs text-[color:var(--text-muted)]">{label}</dt>
+            <dd class="mt-0.5 break-words font-medium text-[color:var(--text)]">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    ) : (
+      <p class="mt-4 text-[color:var(--text-muted)]">Receta personal, sin referencia externa.</p>
+    )
+  }
+  {
+    data.originUrl && (
+      <a
+        href={data.originUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn mt-5 no-print"
+        aria-label={`${linkLabel.replace(' ↗', '')} (se abre en otra pestaña)`}
+      >
+        {linkLabel}
+      </a>
+    )
+  }
+</section>

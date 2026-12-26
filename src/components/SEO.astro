@@ -1,0 +1,55 @@
+---
+import { SITE } from '../consts';
+import { clampOnWord } from '../lib/text';
+
+const META_DESCRIPTION_MAX = 160;
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description: rawDescription = SITE.description, type = 'website', noindex = false, jsonLd } =
+  Astro.props;
+const description = clampOnWord(rawDescription, META_DESCRIPTION_MAX);
+
+const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE.tagline}`;
+const canonicalURL = new URL(Astro.url.pathname, SITE.url).toString();
+const author = { '@type': 'Person', name: SITE.author.name, url: SITE.author.url };
+const structuredData = jsonLd ?? {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: `${SITE.title} · ${SITE.tagline}`,
+  url: SITE.url,
+  description: SITE.description,
+  inLanguage: SITE.lang,
+  author,
+};
+const serializedJsonLd = JSON.stringify(structuredData)
+  .replace(/</g, '\\u003c')
+  .replace(/>/g, '\\u003e')
+  .replace(/&/g, '\\u0026');
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<meta name="author" content={SITE.author.name} />
+<link rel="canonical" href={canonicalURL} />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1'} />
+
+<meta property="og:title" content={title ?? SITE.title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:site_name" content={SITE.title} />
+<meta property="og:type" content={type} />
+<meta property="og:locale" content={SITE.locale} />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content={`@${SITE.author.twitter}`} />
+<meta name="twitter:title" content={title ?? SITE.title} />
+<meta name="twitter:description" content={description} />
+
+<script type="application/ld+json" set:html={serializedJsonLd} />
