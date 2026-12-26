@@ -1,65 +1,84 @@
 ---
-import { ADJUSTED_FILTER, TAG_FILTERS } from '../consts';
-import { foldForSearch, hasAdjustments, headlineMacro, recipePath, type Recipe } from '../lib/recipes';
+import {
+  attribution,
+  compactFacts,
+  hasAdjustments,
+  hasDirectOrigin,
+  recipeFilterIds,
+  recipePath,
+  recipeSearchText,
+  type PhotoRecipe,
+} from '../lib/recipes';
 
 interface Props {
-  recipe: Recipe;
+  recipe: PhotoRecipe;
+  eager?: boolean;
+  priority?: boolean;
 }
 
-const { recipe } = Astro.props;
+const PHOTO_WIDTH = 1200;
+const PHOTO_HEIGHT = 900;
+
+const { recipe, eager = false, priority = false } = Astro.props;
 const { data } = recipe;
-const searchText = foldForSearch(
-  [data.title, data.description, data.creator, data.originalCreator, data.source, ...data.tags, recipe.body]
-    .filter(Boolean)
-    .join(' '),
-);
-const isAdjusted = hasAdjustments(data);
-const filterIds = [
-  ...TAG_FILTERS.filter(({ tags }) => tags.some((tag) => data.tags.includes(tag))).map(({ id }) => id),
-  ...(isAdjusted ? [ADJUSTED_FILTER] : []),
-];
-const macro = headlineMacro(data);
-const attribution = [data.creator, data.source].filter(Boolean).join(' · ');
-const hasDirectOrigin = data.originType === 'recipe' && Boolean(data.originUrl);
+const href = recipePath(recipe.id);
+const facts = compactFacts(data);
 ---
 
-<li class="recipe-card flex" data-recipe-card data-search={searchText} data-filters={filterIds.join(' ')}>
-  <article class="flex w-full min-w-0 flex-col p-5 sm:p-6">
-    <div class="flex min-h-6 flex-wrap items-center gap-2">
-      {isAdjusted && <span class="badge badge-accent">Con ajustes</span>}
-      {macro && <span class="badge normal-case tabular-nums">{macro}</span>}
-      {!isAdjusted && !macro && <span class="eyebrow">Receta</span>}
-    </div>
+<li
+  class="recipe-card group flex"
+  data-recipe-card
+  data-search={recipeSearchText(recipe)}
+  data-filters={recipeFilterIds(data).join(' ')}
+>
+  <article class="flex w-full min-w-0 flex-col">
+    <a href={href} class="block overflow-hidden border-b border-[color:var(--border)]" tabindex="-1" aria-hidden="true">
+      <img
+        src={data.image}
+        alt=""
+        width={PHOTO_WIDTH}
+        height={PHOTO_HEIGHT}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+        decoding="async"
+        class="aspect-[4/3] w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+      />
+    </a>
 
-    <h2 class="mt-4 font-display text-xl font-bold leading-tight text-[color:var(--text)]">
-      <a
-        href={recipePath(recipe.id)}
-        class="inline-flex min-h-11 items-center text-[color:var(--text)] no-underline hover:text-[color:var(--link)]"
-      >
-        {data.title}
-      </a>
-    </h2>
-    <p class="mb-6 mt-2 line-clamp-3 font-serif leading-relaxed text-[color:var(--text-muted)]">
-      {data.description}
-    </p>
+    <div class="flex flex-1 flex-col p-5">
+      <p class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[color:var(--text-muted)]">
+        {hasAdjustments(data) && <span class="badge badge-accent">Con ajustes</span>}
+        <span class="min-w-0 break-words">{attribution(data)}</span>
+      </p>
 
-    <div
-      class="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[color:var(--border)] pt-3 text-xs text-[color:var(--text-muted)]"
-    >
-      <span class="min-w-0 break-words">{attribution || 'Receta personal'}</span>
-      {
-        hasDirectOrigin && (
-          <a
-            href={data.originUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-11 items-center no-underline text-[color:var(--link)] hover:text-[color:var(--link-hover)]"
-            aria-label={`Ver la receta original de ${data.title} (se abre en otra pestaña)`}
-          >
-            Original ↗
-          </a>
-        )
-      }
+      <h3 class="mt-2 font-display text-xl font-bold leading-tight">
+        <a
+          href={href}
+          class="inline-flex min-h-11 items-center text-[color:var(--text)] no-underline transition-colors duration-150 hover:text-[color:var(--link)] group-hover:text-[color:var(--link)]"
+        >
+          {data.title}
+        </a>
+      </h3>
+      <p class="mb-5 mt-1 line-clamp-2 font-serif leading-relaxed text-[color:var(--text-muted)]">
+        {data.description}
+      </p>
+
+      <div class="mt-auto flex flex-wrap items-center justify-between gap-x-4 border-t border-[color:var(--border)] pt-1 text-xs text-[color:var(--text-muted)]">
+        <span class="font-mono tabular-nums">{facts.join(' · ')}</span>
+        {
+          hasDirectOrigin(data) && (
+            <a
+              href={data.originUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center no-underline text-[color:var(--link)] hover:text-[color:var(--link-hover)]"
+              aria-label={`Ver la receta original de ${data.title} (se abre en otra pestaña)`}
+            >
+              Original ↗
+            </a>
+          )
+        }
+      </div>
     </div>
   </article>
 </li>

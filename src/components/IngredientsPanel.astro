@@ -1,0 +1,62 @@
+---
+import { PORTION_SCALES } from '../consts';
+import { ingredientSubheading, type Recipe } from '../lib/recipes';
+import { renderSafeMarkdown } from '../lib/safe-markdown';
+
+interface Props {
+  ingredients: Recipe['data']['ingredients'];
+  servings?: number;
+}
+
+const { ingredients, servings } = Astro.props;
+const DEFAULT_FACTOR = 1;
+---
+
+<section aria-labelledby="ingredients-title" data-ingredients>
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[color:var(--text)] pb-3">
+    <h2 id="ingredients-title" class="font-display text-2xl font-bold text-[color:var(--text)]">Ingredientes</h2>
+    <div class="segmented no-print" role="group" aria-label="Escalar cantidades">
+      {
+        PORTION_SCALES.map(({ factor, label }) => (
+          <button
+            type="button"
+            data-scale={factor}
+            aria-pressed={factor === DEFAULT_FACTOR ? 'true' : 'false'}
+            aria-label={`Cantidades ${label}`}
+          >
+            {label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  {
+    servings && (
+      <p class="mt-3 text-sm text-[color:var(--text-muted)]" aria-live="polite">
+        Porciones:{' '}
+        <span class="font-mono tabular-nums text-[color:var(--text)]" data-servings-value data-base={servings}>
+          {servings}
+        </span>
+      </p>
+    )
+  }
+
+  <div class="mt-4 space-y-6">
+    {
+      ingredients.map(({ heading, body }) => {
+        const subheading = ingredientSubheading(heading);
+        return (
+          <div>
+            {subheading && <h3 class="mb-2 font-display text-base font-semibold text-[color:var(--text)]">{subheading}</h3>}
+            <div class="ingredients-md font-serif leading-snug" set:html={renderSafeMarkdown(body)} />
+          </div>
+        );
+      })
+    }
+  </div>
+
+  <button type="button" class="btn no-print mt-4 hidden" data-ingredients-reset>
+    Reiniciar (<span class="font-mono tabular-nums" data-ingredients-checked>0</span>)
+  </button>
+</section>

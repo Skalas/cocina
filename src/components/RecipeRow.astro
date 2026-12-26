@@ -1,0 +1,43 @@
+---
+import {
+  compactFacts,
+  hasAdjustments,
+  recipeFilterIds,
+  recipePath,
+  recipeSearchText,
+  type Recipe,
+} from '../lib/recipes';
+
+interface Props {
+  recipe: Recipe;
+}
+
+const { recipe } = Astro.props;
+const { data } = recipe;
+const facts = compactFacts(data);
+---
+
+<li
+  class="recipe-row group"
+  data-recipe-card
+  data-search={recipeSearchText(recipe)}
+  data-filters={recipeFilterIds(data).join(' ')}
+>
+  <article class="flex min-w-0 flex-col gap-x-6 gap-y-1 py-4 sm:flex-row sm:items-baseline sm:justify-between">
+    <div class="min-w-0">
+      <h3 class="flex flex-wrap items-center gap-x-2 font-display text-lg font-bold leading-snug">
+        <a
+          href={recipePath(recipe.id)}
+          class="inline-flex min-h-11 items-center text-[color:var(--text)] no-underline transition-colors duration-150 hover:text-[color:var(--link)]"
+        >
+          {data.title}
+        </a>
+        {hasAdjustments(data) && <span class="badge badge-accent">Ajustada</span>}
+      </h3>
+      <p class="line-clamp-2 font-serif leading-relaxed text-[color:var(--text-muted)]">{data.description}</p>
+    </div>
+    <p class="shrink-0 text-left font-mono text-xs tabular-nums text-[color:var(--text-muted)] sm:max-w-[12rem] sm:text-right">
+      {[...facts, data.creator].filter(Boolean).join(' · ')}
+    </p>
+  </article>
+</li>

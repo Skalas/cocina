@@ -11,6 +11,24 @@ creator: Rosa María Umaña via @tirmagno
 source: Instagram Reel
 originUrl: https://www.instagram.com/tirmagno/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      ### Para el Naan (9 piezas medianas/grandes):
+
+      * 500g harina Manitoba/tipo 1
+      * 250g yogurt entero
+      * 120g de agua
+      * 10g de sal
+      * 8g de levadura de cerveza
+      ### Para el Tzatziki:
+
+      * 500g de yogurt griego
+      * 3 pepinos
+      * 4 cucharadas de vinagre de manzana
+      * 3 cucharadas de aceite
+      * 2 dientes de ajo rallados
+      * Eneldo
 adjustments:
   - heading: Consejos Importantes
     body: |-
@@ -32,26 +50,7 @@ adjustments:
       * Dificultad: Media (requiere paciencia para los reposos)
       * Porciones: 9 naan medianos-grandes
       * Conservación: El tzatziki se puede guardar en refrigerador hasta 2 días
-hasAdjustments: true
 ---
-
-## Ingredientes
-
-### Para el Naan (9 piezas medianas/grandes):
-
-* 500g harina Manitoba/tipo 1
-* 250g yogurt entero
-* 120g de agua
-* 10g de sal
-* 8g de levadura de cerveza
-### Para el Tzatziki:
-
-* 500g de yogurt griego
-* 3 pepinos
-* 4 cucharadas de vinagre de manzana
-* 3 cucharadas de aceite
-* 2 dientes de ajo rallados
-* Eneldo
 
 ## Método
 

@@ -7,6 +7,17 @@ tags:
   - dessert
   - easy
   - high-protein
+ingredients:
+  - heading: Ingredients
+    body: |-
+      * 1 large banana — 100 g (3.5 oz)
+      * 80 g vanilla YoPro yogurt (2.8 oz / 1⁄3 cup)
+      * 15 g Cadbury Bournville cocoa (0.5 oz / 1 tbsp)
+      * 80 ml egg whites (2.7 fl oz / 1⁄3 cup)
+      * 50 g oat flour (1.75 oz / 1⁄2 cup)
+      * 1 tsp vanilla extract (5 ml)
+      * 1⁄2 tsp baking powder (2.5 g)
+      * Optional: 1 square dark chocolate (10 g / 0.35 oz, ~55 cals)
 adjustments:
   - heading: Notes
     body: >-
@@ -14,19 +25,7 @@ adjustments:
       not need it.
 
       * Texture should be gooey in the middle.
-hasAdjustments: true
 ---
-
-## Ingredients
-
-* 1 large banana — 100 g (3.5 oz)
-* 80 g vanilla YoPro yogurt (2.8 oz / 1⁄3 cup)
-* 15 g Cadbury Bournville cocoa (0.5 oz / 1 tbsp)
-* 80 ml egg whites (2.7 fl oz / 1⁄3 cup)
-* 50 g oat flour (1.75 oz / 1⁄2 cup)
-* 1 tsp vanilla extract (5 ml)
-* 1⁄2 tsp baking powder (2.5 g)
-* Optional: 1 square dark chocolate (10 g / 0.35 oz, ~55 cals)
 
 ## Method
 

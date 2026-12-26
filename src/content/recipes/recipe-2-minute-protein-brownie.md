@@ -11,6 +11,14 @@ creator: '@jamesbok / @mattwest_roadtoaesthetics'
 source: Instagram
 originUrl: https://www.instagram.com/jamesbok/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      - 1 Whole Egg
+      - 100g (3.5oz) High Protein Greek Yogurt
+      - 20g (0.7oz) Cocoa Powder
+      - 20g (0.7oz) Sugar Free Maple Syrup
+      - 30g (1oz) Chocolate Whey/Casein Blend Protein
 adjustments:
   - heading: Notas
     body: >-
@@ -19,7 +27,6 @@ adjustments:
 
       - **Protein Type:** A Whey/Casein blend is highly recommended for microwave baking as it
       retains moisture significantly better than pure whey.
-hasAdjustments: true
 servings: 1
 totalTime: 2 minutes
 calories: 312
@@ -30,14 +37,6 @@ nutritionBasis: source_provided
 nutritionScope: per portion
 nutritionNote: Values reported by the original recipe; not independently verified.
 ---
-
-## Ingredientes
-
-- 1 Whole Egg
-- 100g (3.5oz) High Protein Greek Yogurt
-- 20g (0.7oz) Cocoa Powder
-- 20g (0.7oz) Sugar Free Maple Syrup
-- 30g (1oz) Chocolate Whey/Casein Blend Protein
 
 ## Método
 

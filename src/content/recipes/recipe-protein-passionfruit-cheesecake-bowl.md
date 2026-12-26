@@ -13,6 +13,15 @@ creator: '@mattwest_roadtoaesthetics'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DYio-GBT8Do/?igsh=bHB3dWQzaGY2N2Zu
 originType: recipe
+ingredients:
+  - heading: Ingredients
+    body: |-
+      - 160g (5.6oz) Vanilla Protein Yogurt
+      - 10ml (2 tsp) Lemon Juice
+      - 1 1/4 tsp Salt
+      - 30ml (1 fl oz) Passionfruit Pulp
+      - 4 Sugar-Free Maria Biscuits
+      - 20ml (0.7 fl oz) Maple Syrup (use sugar-free for lower calories if preferred)
 adjustments:
   - heading: Notas
     body: >-
@@ -22,7 +31,6 @@ adjustments:
       - Can use sugar-free maple syrup to reduce calories further.
 
       - Tagged: high-protein, dessert, meal-prep.
-hasAdjustments: true
 servings: 1
 totalTime: 24 hours (fridge setting)
 calories: 209
@@ -33,15 +41,6 @@ nutritionBasis: source_provided
 nutritionScope: per portion
 nutritionNote: Values reported by the original recipe; not independently verified.
 ---
-
-## Ingredients
-
-- 160g (5.6oz) Vanilla Protein Yogurt
-- 10ml (2 tsp) Lemon Juice
-- 1 1/4 tsp Salt
-- 30ml (1 fl oz) Passionfruit Pulp
-- 4 Sugar-Free Maria Biscuits
-- 20ml (0.7 fl oz) Maple Syrup (use sugar-free for lower calories if preferred)
 
 ## Método
 

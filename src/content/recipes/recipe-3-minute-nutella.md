@@ -15,6 +15,12 @@ originalCreator: '@tastyiri_en'
 source: Instagram Reel
 originUrl: https://www.instagram.com/karastevensfitness/
 originType: creator
+ingredients:
+  - heading: Ingredientes Originales
+    body: |-
+      * 120g Cocoa Powder
+      * 180ml Hot Water
+      * 2 tbsp Honey
 adjustments:
   - heading: Modificación de Kara
     body: |-
@@ -46,14 +52,7 @@ adjustments:
       * Más cremosa: Añadir 1-2 tbsp de mantequilla de almendra
       * Sabor extra: Pizca de vanilla extract
       * Textura: Ajustar agua caliente según consistencia deseada
-hasAdjustments: true
 ---
-
-## Ingredientes Originales
-
-* 120g Cocoa Powder
-* 180ml Hot Water
-* 2 tbsp Honey
 
 ## Método
 

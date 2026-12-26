@@ -13,6 +13,15 @@ creator: '@torinredpath'
 source: Instagram Reel
 originUrl: https://www.instagram.com/torinredpath/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      * 1 egg
+      * 75g fat free plain Greek yogurt
+      * 5g zero cal sweetener or sugar
+      * 18g cocoa powder
+      * 25g protein powder
+      * 10g semi sweet chocolate chips (melted)
 adjustments:
   - heading: Notas Importantes
     body: |-
@@ -42,17 +51,7 @@ adjustments:
       * Quick chocolate fix
       * Meal prep desserts (make 2-3 at once)
       * High protein diets
-hasAdjustments: true
 ---
-
-## Ingredientes
-
-* 1 egg
-* 75g fat free plain Greek yogurt
-* 5g zero cal sweetener or sugar
-* 18g cocoa powder
-* 25g protein powder
-* 10g semi sweet chocolate chips (melted)
 
 ## Método
 

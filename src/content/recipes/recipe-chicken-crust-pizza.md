@@ -12,6 +12,23 @@ creator: '@karastevensfitness'
 source: Instagram Reel
 originUrl: https://www.instagram.com/karastevensfitness/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      ### Chicken Crust:
+
+      * 450g ground chicken
+      * 2 large eggs
+      * 1/2 cup grated parmesan cheese
+      * 1 tsp garlic powder
+      * 1 tsp italian seasoning
+      * 1/2 tsp salt
+      * 1/2 tsp black pepper
+      ### Toppings:
+
+      * 1/2 cup pizza sauce
+      * 1 cup grated mozarella cheese
+      * 20 turkey pepperoni slices
 adjustments:
   - heading: Notas Importantes
     body: |-
@@ -44,7 +61,6 @@ adjustments:
       * High protein diet: 48g proteína apoya recuperación muscular
       * Meal prep: Se puede hacer batch grande y refrigerar
       * Pizza cravings: Alternativa saludable a delivery
-hasAdjustments: true
 servings: 3
 calories: 510
 protein: 48
@@ -54,23 +70,6 @@ nutritionBasis: source_provided
 nutritionScope: per portion
 nutritionNote: Values reported by the original recipe; not independently verified.
 ---
-
-## Ingredientes
-
-### Chicken Crust:
-
-* 450g ground chicken
-* 2 large eggs
-* 1/2 cup grated parmesan cheese
-* 1 tsp garlic powder
-* 1 tsp italian seasoning
-* 1/2 tsp salt
-* 1/2 tsp black pepper
-### Toppings:
-
-* 1/2 cup pizza sauce
-* 1 cup grated mozarella cheese
-* 20 turkey pepperoni slices
 
 ## Método
 

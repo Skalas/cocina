@@ -9,30 +9,30 @@ tags: []
 source: Facebook Reel
 originUrl: https://www.facebook.com/share/r/1F5mSqC7uG/
 originType: recipe
+image: /images/recipes/fideo-seco-tres-chiles.jpg
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      - 400 g Fideo no. 2
+      - 3 tomates (partidos a la mitad)
+      - 1/2 cebolla
+      - 3 dientes de ajo
+      - 2 chiles guajillo (limpios y sin semillas)
+      - 2 chiles pasilla (limpios y sin semillas)
+      - 2 chiles anchos (limpios y sin semillas)
+      - 1 cda de pasta de tomate concentrado
+      - 1 3/4 tazas de caldo de pollo
+      - 3 cdas de aceite de oliva
+      - Sal y pimienta al gusto
+
+      ### Toppings
+      - Aguacate
+      - Crema ácida
+      - Queso de cabra
+      - Chicharrón
+      - Cilantro fresco
 adjustments: []
-hasAdjustments: false
 ---
-
-## Ingredientes
-
-- 400 g Fideo no. 2
-- 3 tomates (partidos a la mitad)
-- 1/2 cebolla
-- 3 dientes de ajo
-- 2 chiles guajillo (limpios y sin semillas)
-- 2 chiles pasilla (limpios y sin semillas)
-- 2 chiles anchos (limpios y sin semillas)
-- 1 cda de pasta de tomate concentrado
-- 1 3/4 tazas de caldo de pollo
-- 3 cdas de aceite de oliva
-- Sal y pimienta al gusto
-
-### Toppings
-- Aguacate
-- Crema ácida
-- Queso de cabra
-- Chicharrón
-- Cilantro fresco
 
 ## Método
 

@@ -7,59 +7,54 @@
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Cool mineral stone & dark volcanic recinto (B >= R, zero Claude warm cream) */
-  --color-ink-50:  #f3f5f5;
-  --color-ink-100: #e5ebeb;
-  --color-ink-200: #c6d3d4;
-  --color-ink-300: #a3b1b5;
-  --color-ink-400: #76878c;
-  --color-ink-500: #59686d;
-  --color-ink-600: #485357;
-  --color-ink-700: #2e373c;
-  --color-ink-800: #21272a;
-  --color-ink-900: #181c1e;
-  --color-ink-950: #111416;
-
-  /* Mexican Turquoise scale */
-  --color-accent-400: #14c2cf;
-  --color-accent-500: #00a6b4;
-  --color-accent-600: #007e8a;
-  --color-accent-700: #005f68;
+  /* Barro / chile guajillo accent scale (warm culinary sibling of skalas.me) */
+  --color-barro-300: #ee9774;
+  --color-barro-400: #e07a52;
+  --color-barro-500: #c85a32;
+  --color-barro-600: #a8401f;
+  --color-barro-700: #863116;
 }
 
 @layer base {
   :root {
     color-scheme: light;
-    --bg: #f3f5f5;
-    --surface: #e5ebeb;
-    --text: #181c1e;
-    --text-muted: #485357;
-    --border: #c6d3d4;
-    --link: #007e8a;
-    --link-hover: #005f68;
+    --bg: #f7f3ec;
+    --surface: #efe8dc;
+    --surface-elevated: #fbf8f3;
+    --text: #1c1917;
+    --text-muted: #5c544b;
+    --border: #dcd2c2;
+    --link: #a8401f;
+    --link-hover: #863116;
     --header-bg: #181c1e;
-    --header-text: #f3f5f5;
-    --header-muted: #a3b1b5;
-    --accent-rule: #00a6b4;
+    --header-text: #f7f3ec;
+    --header-muted: #b5aba0;
+    --accent-rule: #c85a32;
+    --accent-soft: #f2e1d5;
+    --accent-ink: #8a3115;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --sticky-offset: 6rem;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
       color-scheme: dark;
-      --bg: #181c1e;
-      --surface: #21272a;
-      --text: #edf2f3;
-      --text-muted: #9aa7ad;
-      --border: #2e373c;
-      --link: #14c2cf;
-      --link-hover: #4ad8e3;
-      --header-bg: #111416;
-      --header-text: #edf2f3;
-      --header-muted: #9aa7ad;
-      --accent-rule: #00a6b4;
+      --bg: #171514;
+      --surface: #211e1b;
+      --surface-elevated: #26221f;
+      --text: #f3ede4;
+      --text-muted: #aba093;
+      --border: #36302a;
+      --link: #e07a52;
+      --link-hover: #ee9774;
+      --header-bg: #11100f;
+      --header-text: #f3ede4;
+      --header-muted: #aba093;
+      --accent-rule: #d4693f;
+      --accent-soft: #382218;
+      --accent-ink: #f09c79;
     }
   }
 
@@ -97,8 +92,8 @@
   }
 
   ::selection {
-    background: var(--color-accent-600);
-    color: white;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -119,8 +114,8 @@
     left: 8px;
     top: 8px;
     transform: translateY(-200%);
-    background: var(--color-accent-600);
-    color: white;
+    background: var(--link);
+    color: var(--bg);
     padding: 10px 16px;
     border-radius: 4px;
     text-decoration: none;
@@ -188,9 +183,9 @@
     border-color: var(--text-muted);
   }
   .chip[aria-pressed='true'] {
-    background: var(--text);
-    border-color: var(--text);
-    color: var(--bg);
+    background: var(--accent-soft);
+    border-color: var(--accent-rule);
+    color: var(--accent-ink);
   }
 
   .btn {
@@ -218,14 +213,47 @@
   .recipe-card {
     border: 1px solid var(--border);
     border-radius: 2px;
-    background: var(--bg);
-    transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
+    background: var(--surface-elevated);
+    overflow: hidden;
+    transition: border-color 200ms var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
     .recipe-card:hover {
-      transform: translateY(-2px);
       border-color: var(--text-muted);
     }
+  }
+
+  .recipe-row {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .segmented {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+  .segmented > button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding-inline: 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+  }
+  .segmented > button + button {
+    border-left: 1px solid var(--border);
+  }
+  .segmented > button:hover {
+    color: var(--text);
+  }
+  .segmented > button[aria-pressed='true'] {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-weight: 500;
   }
 
   .badge {
@@ -242,9 +270,9 @@
     color: var(--text-muted);
   }
   .badge-accent {
-    border-color: var(--color-accent-600);
-    background: var(--color-accent-600);
-    color: #ffffff;
+    border-color: var(--accent-soft);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
   }
 
   /* Cook mode: ingredient check-off */
@@ -299,6 +327,51 @@
     margin-top: 1rem;
     font-weight: 600;
   }
+  .ingredients-md :where(ul, ol) {
+    margin-block: 0.25rem 0.75rem;
+  }
+  .ingredients-md :where(h4) {
+    margin-top: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .ingredients-md :where(h4:first-child) {
+    margin-top: 0;
+  }
+  .ingredients-md :where(li) {
+    border-bottom: 1px solid var(--border);
+  }
+  .ingredients-md :where(li:not(.has-check)) {
+    padding-block: 0.5rem;
+  }
+  .ingredients-md :where(p) {
+    margin-block: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .ingredients-md :where(li ul) {
+    margin-block: 0;
+    padding-left: 1.85rem;
+  }
+  .ingredients-md :where(li li:last-child) {
+    border-bottom: 0;
+  }
+
+  .qty {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+    transition: color 150ms var(--ease-out);
+  }
+  [data-scaled] .qty {
+    color: var(--link);
+    font-weight: 500;
+  }
+
   .safe-md :where(code) {
     font-family: var(--font-mono);
     font-size: 0.85em;
@@ -328,12 +401,30 @@
   .prose :where(blockquote p)::after {
     content: none;
   }
-  .prose :where(li.has-check) {
-    padding-left: 0;
+  .recipe-body.prose ol {
+    counter-reset: step;
     list-style: none;
-    margin-block: 0;
+    padding-left: 0;
   }
-  .prose :where(li.has-check)::marker {
+  .recipe-body.prose ol > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 3.25rem;
+    margin-block: 1.1rem;
+  }
+  .recipe-body.prose ol > li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0.05em;
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    color: var(--link);
+  }
+  .recipe-body.prose ol > li::marker {
     content: none;
   }
 }
@@ -344,15 +435,42 @@
   footer[data-site-footer] {
     display: none !important;
   }
-  .ingredient-check::before {
-    display: none;
-  }
-  .ingredient-check[aria-checked='true'] {
-    color: inherit;
-    text-decoration: none;
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-elevated: #ffffff;
+    --text: #000000;
+    --text-muted: #333333;
+    --border: #bbbbbb;
+    --link: #000000;
+    --accent-rule: #000000;
   }
   body {
     background: #ffffff;
     color: #000000;
+  }
+  .print-stack {
+    display: block !important;
+  }
+  .print-stack > * + * {
+    margin-top: 1.5rem;
+  }
+  .print-static {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .print-photo {
+    max-height: 7cm;
+    width: auto;
+  }
+  .ingredient-check::before {
+    border-color: #000000;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .ingredient-check[aria-checked='true'] {
+    color: inherit;
+    text-decoration: none;
   }
 }

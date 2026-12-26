@@ -12,6 +12,13 @@ creator: '@healingnutrition'
 source: Facebook Reel
 originUrl: https://www.facebook.com/reel/808990488678749
 originType: recipe
+image: /images/recipes/cloud-cream-cheese-greek-yoghurt.jpg
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      - 500g 5% organic Greek yoghurt
+      - 2 tsp lemon juice
+      - 1 ¼ tsp salt
 adjustments:
   - heading: Notas
     body: >-
@@ -21,16 +28,9 @@ adjustments:
       - A fermented food that supports gut diversity and digestion — nice for lighter spring eating.
 
       - Pair with a higher-protein breakfast for satiety and steadier morning energy.
-hasAdjustments: true
 servings: 1
 totalTime: 12 hours (mostly straining)
 ---
-
-## Ingredientes
-
-- 500g 5% organic Greek yoghurt
-- 2 tsp lemon juice
-- 1 ¼ tsp salt
 
 ## Método
 

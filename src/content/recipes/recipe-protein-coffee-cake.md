@@ -13,6 +13,15 @@ creator: '@mattwest_roadtoaesthetics'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DYs8KH0TzGE/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==
 originType: recipe
+image: /images/recipes/protein-coffee-cake.jpg
+ingredients:
+  - heading: Ingredients
+    body: |-
+      - 300ml (10 fl oz) Egg Whites
+      - 15-20g (0.5-0.7oz) Instant Coffee
+      - 1/4 cup (50g / 1.8oz) Granulated Sweetener (e.g., Monkfruit)
+      - 1/4 cup (60ml / 2 fl oz) Hot Water
+      - 20g (0.7oz) Vanilla Protein Powder
 adjustments:
   - heading: Notas
     body: >-
@@ -20,20 +29,11 @@ adjustments:
       sensitive to caffeine.
 
       - Perfect for high-volume snacking in a deficit.
-hasAdjustments: true
 calories: 216
 protein: 46
 carbs: 3
 fat: 1
 ---
-
-## Ingredients
-
-- 300ml (10 fl oz) Egg Whites
-- 15-20g (0.5-0.7oz) Instant Coffee
-- 1/4 cup (50g / 1.8oz) Granulated Sweetener (e.g., Monkfruit)
-- 1/4 cup (60ml / 2 fl oz) Hot Water
-- 20g (0.7oz) Vanilla Protein Powder
 
 ## Method
 

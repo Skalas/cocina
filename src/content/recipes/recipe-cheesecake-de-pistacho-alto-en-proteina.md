@@ -10,6 +10,19 @@ creator: '@thenutdreamers'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/Dc9ydxWJv0-/
 originType: recipe
+image: /images/recipes/cheesecake-de-pistacho-alto-en-proteina.jpg
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      ### Base del Cheesecake
+      - 100 g de queso cottage
+      - 100 g de yogurt griego natural
+      - 1 huevo entero
+      - 1 scoop (aprox. 30 g) de proteína de vainilla
+
+      ### Topping
+      - Crema / spread de pistacho (100% pistacho o sin azúcar)
+      - Pistachos picados
 adjustments:
   - heading: Notas
     body: >-
@@ -17,22 +30,9 @@ adjustments:
 
       - **Variaciones:** Se puede cambiar el spread de pistacho por frutos rojos, crema de almendra
       o dulce de leche sin azúcar.
-hasAdjustments: true
 servings: 1
 totalTime: 15 min (+ 3 hrs frío)
 ---
-
-## Ingredientes
-
-### Base del Cheesecake
-- 100 g de queso cottage
-- 100 g de yogurt griego natural
-- 1 huevo entero
-- 1 scoop (aprox. 30 g) de proteína de vainilla
-
-### Topping
-- Crema / spread de pistacho (100% pistacho o sin azúcar)
-- Pistachos picados
 
 ## Método
 

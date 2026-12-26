@@ -15,6 +15,43 @@ creator: '@abagatorr'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DghmhaIBIAq/
 originType: recipe
+image: /images/recipes/protein-cinnamon-rolls.jpg
+ingredients:
+  - heading: Ingredientes
+    body: >-
+      ### Dough (corregida con leudante)
+
+      - 1 cup (~120 g) all-purpose flour (plus extra for dusting the work surface)
+
+      - 1.5 tsp (~6 g) baking powder *(ajuste técnico; omitido en el Reel original)*
+
+      - 1/4 tsp salt *(ajuste técnico; omitido en el Reel original)*
+
+      - 226 g plain Greek yogurt (0% recomendado)
+
+
+      ### Filling
+
+      - ~15 g (1 tbsp) butter, softened or melted *(gramaje práctico estimado; el Reel solo indica
+      capa delgada)*
+
+      - 48 g brown sugar substitute (0 kcal, tipo Swerve/Lakanto) o brown sugar regular
+
+      - 1.5–2 tbsp ground cinnamon (capa abundante, al gusto)
+
+      - Non-stick cooking spray (for the pan and tops of the rolls)
+
+
+      ### Protein Cream Cheese Frosting
+
+      - 168 g light cream cheese
+
+      - 56 g plain Greek yogurt
+
+      - 1 tsp vanilla extract *(al gusto)*
+
+      - 45 g protein powder (creator used Ghost Whey, Cereal Milk flavor; vainilla o cinnamon roll
+      funcionan igual)
 adjustments:
   - heading: Notas
     body: >-
@@ -28,30 +65,9 @@ adjustments:
 
       - **Sustituto de proteína:** Cualquier whey sabor vainilla, *snickerdoodle*, *cinnamon roll* o
       *cereal milk* funciona igual en el betún.
-hasAdjustments: true
 servings: 8
 totalTime: 30 min
 ---
-
-## Ingredientes
-
-### Dough (corregida con leudante)
-- 1 cup (~120 g) all-purpose flour (plus extra for dusting the work surface)
-- 1.5 tsp (~6 g) baking powder *(ajuste técnico; omitido en el Reel original)*
-- 1/4 tsp salt *(ajuste técnico; omitido en el Reel original)*
-- 226 g plain Greek yogurt (0% recomendado)
-
-### Filling
-- ~15 g (1 tbsp) butter, softened or melted *(gramaje práctico estimado; el Reel solo indica capa delgada)*
-- 48 g brown sugar substitute (0 kcal, tipo Swerve/Lakanto) o brown sugar regular
-- 1.5–2 tbsp ground cinnamon (capa abundante, al gusto)
-- Non-stick cooking spray (for the pan and tops of the rolls)
-
-### Protein Cream Cheese Frosting
-- 168 g light cream cheese
-- 56 g plain Greek yogurt
-- 1 tsp vanilla extract *(al gusto)*
-- 45 g protein powder (creator used Ghost Whey, Cereal Milk flavor; vainilla o cinnamon roll funcionan igual)
 
 ## Método
 

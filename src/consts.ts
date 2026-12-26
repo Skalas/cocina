@@ -25,9 +25,12 @@ export const FOOTER_LINKS = [
   { label: 'GitHub', href: 'https://github.com/Skalas', rel: 'me noopener' },
 ] as const;
 
-export const ADJUSTED_FILTER = '__adjusted';
+/** Index filters derived from recipe data rather than vault tags. */
+export const DATA_FILTERS = {
+  adjusted: { id: '__adjusted', label: 'Con ajustes' },
+} as const;
 
-/** Display filters on the index, each mapped to the vault tags it covers. */
+/** Display filters on the index, each mapped to the vault tags it covers. Ids double as the primary tag. */
 export const TAG_FILTERS = [
   { id: 'high-protein', label: 'Alta proteína', tags: ['high-protein'] },
   { id: 'dessert', label: 'Postre', tags: ['dessert', 'brownies', 'healthy-cookies'] },
@@ -39,13 +42,7 @@ export const TAG_FILTERS = [
 ] as const;
 
 export const TAG_LABELS: Record<string, string> = {
-  'high-protein': 'Alta proteína',
-  dessert: 'Postre',
-  easy: 'Fácil',
-  'meal-prep': 'Meal prep',
-  dinner: 'Comida/Cena',
-  breakfast: 'Desayuno',
-  'low-carb': 'Low carb',
+  ...Object.fromEntries(TAG_FILTERS.map(({ id, label }) => [id, label])),
   keto: 'Keto',
   'air-fryer': 'Air fryer',
   baking: 'Horneado',
@@ -57,3 +54,9 @@ export const TAG_LABELS: Record<string, string> = {
   'smoothie-bowl': 'Smoothie bowl',
   snack: 'Snack',
 };
+
+export const PORTION_SCALES = [
+  { factor: 0.5, label: '½×' },
+  { factor: 1, label: '1×' },
+  { factor: 2, label: '2×' },
+] as const;

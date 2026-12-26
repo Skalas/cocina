@@ -13,6 +13,15 @@ originalCreator: '@hosseinfitness_'
 source: Instagram Reel
 originUrl: https://www.instagram.com/karastevensfitness/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      * 1 medium onion
+      * 250g low fat cottage cheese
+      * 1 egg
+      * Salt
+      * Oregano
+      * (I also added some parmesan cheese to mine)
 adjustments:
   - heading: Notas Importantes
     body: |-
@@ -46,17 +55,7 @@ adjustments:
       * Appetizer: Para reuniones o meal prep
       * Movie night: Alternativa saludable a chips tradicionales
       * Cravings: Satisface antojos de comida crujiente y salada
-hasAdjustments: true
 ---
-
-## Ingredientes
-
-* 1 medium onion
-* 250g low fat cottage cheese
-* 1 egg
-* Salt
-* Oregano
-* (I also added some parmesan cheese to mine)
 
 ## Método
 

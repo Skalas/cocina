@@ -12,6 +12,37 @@ creator: '@adamwolfefitness'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/Dgu3Hy4qCXM/
 originType: recipe
+image: /images/recipes/red-wine-braised-beef-pie.jpg
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      ### Beef filling
+      - 32 oz beef chuck roast, trimmed and cubed
+      - 1 medium yellow onion, diced
+      - 3 medium carrots, chopped
+      - 6 oz baby bella mushrooms, quartered
+      - 3 cloves garlic, minced
+      - 3 tbsp tomato paste
+      - 3 tbsp all purpose flour
+      - ¾ cup dry red wine (Cabernet Sauvignon)
+      - ½ cup unsalted beef broth
+      - 1 tbsp Worcestershire sauce
+      - 4 sprigs fresh thyme
+      - 2 bay leaves
+      - Fresh parsley for garnish
+
+      ### Seasoning blend
+      - 2 tsp salt
+      - 1 tsp black pepper
+      - 1 tsp garlic powder
+      - 1 tsp smoked paprika
+
+      ### Mashed potatoes
+      - 32 oz Yukon Gold potatoes
+      - ½ cup nonfat greek yogurt
+      - ¼ cup skim milk
+      - 1 tbsp butter
+      - Salt and pepper to taste
 adjustments:
   - heading: Notas
     body: >-
@@ -19,43 +50,12 @@ adjustments:
       temperatura lo gelatiniza y vuelve la carne tendera — por eso funciona en este platillo.
 
       - Meal prep: divide en 6 porciones igual dice el creador.
-hasAdjustments: true
 servings: 6
 calories: 560
 protein: 36
 carbs: 37
 fat: 29
 ---
-
-## Ingredientes
-
-### Beef filling
-- 32 oz beef chuck roast, trimmed and cubed
-- 1 medium yellow onion, diced
-- 3 medium carrots, chopped
-- 6 oz baby bella mushrooms, quartered
-- 3 cloves garlic, minced
-- 3 tbsp tomato paste
-- 3 tbsp all purpose flour
-- ¾ cup dry red wine (Cabernet Sauvignon)
-- ½ cup unsalted beef broth
-- 1 tbsp Worcestershire sauce
-- 4 sprigs fresh thyme
-- 2 bay leaves
-- Fresh parsley for garnish
-
-### Seasoning blend
-- 2 tsp salt
-- 1 tsp black pepper
-- 1 tsp garlic powder
-- 1 tsp smoked paprika
-
-### Mashed potatoes
-- 32 oz Yukon Gold potatoes
-- ½ cup nonfat greek yogurt
-- ¼ cup skim milk
-- 1 tbsp butter
-- Salt and pepper to taste
 
 ## Método
 

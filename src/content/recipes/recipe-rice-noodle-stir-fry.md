@@ -13,6 +13,18 @@ creator: '@mattwest_roadtoaesthetics'
 source: Instagram Reel
 originUrl: https://www.instagram.com/mattwest_roadtoaesthetics/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      * 150g chicken breast
+      * 1 clove garlic
+      * 1 red chilli
+      * 1/2 green capsicum
+      * 1/2 red capsicum
+      * 50g green beans
+      * 20g spring onions
+      * 1/2 lime
+      * 50g rice noodles (raw weight)
 adjustments:
   - heading: Notas Importantes
     body: |-
@@ -52,7 +64,6 @@ adjustments:
       * Déficit calórico: Alto volumen, alta saciedad, calorías controladas
       * Post-workout: Balance ideal de proteína y carbohidratos
       * Comfort food saludable: Satisface antojos de takeaway
-hasAdjustments: true
 servings: 1
 calories: 460
 protein: 43
@@ -62,18 +73,6 @@ nutritionBasis: source_provided
 nutritionScope: per serve
 nutritionNote: Values reported by the original recipe; not independently verified.
 ---
-
-## Ingredientes
-
-* 150g chicken breast
-* 1 clove garlic
-* 1 red chilli
-* 1/2 green capsicum
-* 1/2 red capsicum
-* 50g green beans
-* 20g spring onions
-* 1/2 lime
-* 50g rice noodles (raw weight)
 
 ## Sauce
 

@@ -11,6 +11,25 @@ creator: '@noahperlofit'
 source: Instagram Reel
 originUrl: https://www.instagram.com/noahperlofit/
 originType: creator
+ingredients:
+  - heading: Ingredientes para 2 wraps
+    body: |-
+      ### Pitas:
+
+      * 50g Self Rising Flour
+      * 50g Non Fat Plain Greek Yogurt
+      ### Chicken:
+
+      * 300g Trimmed Chicken Thigh
+      * 1tsp Cumin
+      * 1 Tbsp Paprika
+      * 1 Tsp Cayenne Pepper
+      * 1 Tbsp Honey
+      * 1 Tbsp Garlic Paste
+      * Fresh Parsley
+      ### Additional:
+
+      * Fresh Red Onion
 adjustments:
   - heading: Notas Importantes
     body: |-
@@ -38,7 +57,6 @@ adjustments:
       * Salsas: Tzatziki casero, hummus, o tahini
       * Proteína: Sustituir por beef, lamb, o tofu marinado
       * Especias: Ajustar nivel de picante según preferencia
-hasAdjustments: true
 servings: 2
 calories: 309
 protein: 34
@@ -55,25 +73,6 @@ nutritionNote: Approximate values reported by the original recipe; not independe
 * Proteína: ~34g protein
 * Carbohidratos: ~26g carbs
 * Grasa: ~7.5g fat
-
-## Ingredientes para 2 wraps
-
-### Pitas:
-
-* 50g Self Rising Flour
-* 50g Non Fat Plain Greek Yogurt
-### Chicken:
-
-* 300g Trimmed Chicken Thigh
-* 1tsp Cumin
-* 1 Tbsp Paprika
-* 1 Tsp Cayenne Pepper
-* 1 Tbsp Honey
-* 1 Tbsp Garlic Paste
-* Fresh Parsley
-### Additional:
-
-* Fresh Red Onion
 
 ## Método
 

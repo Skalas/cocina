@@ -12,8 +12,18 @@ originalCreator: '@jessespit'
 source: Instagram post
 originUrl: https://www.instagram.com/karastevensfitness/
 originType: creator
+ingredients:
+  - heading: Ingredients
+    body: |-
+      * 250 g rice (any)
+      * 1 kg chicken breast, diced
+      * 100 g green pesto (Leggos brand in 5 g or aim for 120 calories per 47 g of pesto)
+      * 320 g low-fat Greek yoghurt
+      * 140 g chopped spinach
+      * 1 large red onion, finely diced
+      * 500 ml chicken stock
+      * 150 g sundried tomatoes
 adjustments: []
-hasAdjustments: false
 servings: 6
 calories: 484
 protein: 51.4
@@ -23,17 +33,6 @@ nutritionBasis: source_provided
 nutritionScope: per serving
 nutritionNote: Values reported by the original recipe; not independently verified.
 ---
-
-## Ingredients
-
-* 250 g rice (any)
-* 1 kg chicken breast, diced
-* 100 g green pesto (Leggos brand in 5 g or aim for 120 calories per 47 g of pesto)
-* 320 g low-fat Greek yoghurt
-* 140 g chopped spinach
-* 1 large red onion, finely diced
-* 500 ml chicken stock
-* 150 g sundried tomatoes
 
 ## Directions
 

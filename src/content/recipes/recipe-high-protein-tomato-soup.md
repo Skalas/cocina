@@ -11,6 +11,18 @@ creator: '@mattwest_roadtoaesthetics'
 source: Instagram Reel
 originUrl: https://www.instagram.com/mattwest_roadtoaesthetics/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      * 240 ml (1 cup) marinara sauce
+      * 240 g (1 cup) cottage cheese
+      * 240 ml (1 cup) broth
+      * 20 g cornflour (mixed with splash of water)
+      * Garlic powder to taste
+      * Onion powder to taste
+      * Mixed herbs to taste
+      * Fresh chilli (optional)
+      * Salt and pepper to taste
 adjustments:
   - heading: Notas Importantes
     body: |-
@@ -37,20 +49,7 @@ adjustments:
       * Meal prep (makes 1-2 servings)
       * Post-workout warm meal
       * When you want comfort food that hits macros
-hasAdjustments: true
 ---
-
-## Ingredientes
-
-* 240 ml (1 cup) marinara sauce
-* 240 g (1 cup) cottage cheese
-* 240 ml (1 cup) broth
-* 20 g cornflour (mixed with splash of water)
-* Garlic powder to taste
-* Onion powder to taste
-* Mixed herbs to taste
-* Fresh chilli (optional)
-* Salt and pepper to taste
 
 ## Método
 

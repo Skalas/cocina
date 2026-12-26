@@ -8,6 +8,15 @@ updated: '2026-07-21'
 tags:
   - easy
   - high-protein
+ingredients:
+  - heading: Ingredients (Makes 4 bagels)
+    body: |-
+      * 250g bread flour (higher protein, better texture – or use all purpose)
+      * 20g baking powder
+      * Salt to taste
+      * 450g 0% Greek yoghurt
+      * Egg wash (1 egg + 1 tbsp water)
+      * Bagel Seasoning for garnish
 adjustments:
   - heading: Notes
     body: |-
@@ -15,7 +24,6 @@ adjustments:
       * Super easy recipe
       * Much fluffier with bread flour
       * High protein content makes them very filling
-hasAdjustments: true
 servings: 4
 calories: 254
 protein: 18
@@ -27,15 +35,6 @@ nutritionNote: Values reported by the original recipe; not independently verifie
 ---
 
 Original Credit: @panaceapalm via @mattwest_roadtoaesthetics
-
-## Ingredients (Makes 4 bagels)
-
-* 250g bread flour (higher protein, better texture – or use all purpose)
-* 20g baking powder
-* Salt to taste
-* 450g 0% Greek yoghurt
-* Egg wash (1 egg + 1 tbsp water)
-* Bagel Seasoning for garnish
 
 ## Method
 

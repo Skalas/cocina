@@ -11,8 +11,33 @@ creator: Rooted with Syd
 source: Facebook Reel
 originUrl: https://www.facebook.com/share/r/19RQPfQTMP/
 originType: recipe
+image: /images/recipes/carrot-cake-baked-oats.jpg
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      ### Base de Avena Horneada
+      - 2 a 3 plátanos maduros machacados
+      - 2 huevos
+      - ¾ taza de leche de tu preferencia
+      - ½ taza de yogurt griego
+      - 2 tazas de avena en hojuelas
+      - 2 scoops de proteína de vainilla en polvo (~60 g)
+      - 1 taza de zanahoria rallada
+      - ½ taza de nueces o pecanas picadas
+      - 2 cdas de miel o maple syrup
+      - 1 cdta de canela molida
+      - ¼ cdta de jengibre molido
+      - ¼ cdta de nuez moscada
+      - 1 cdta de polvo para hornear
+      - Pizca de sal
+
+      ### Cobertura (Frosting Proteico)
+      - 1 taza de queso cottage
+      - 2 cdas de yogurt griego
+      - 2 cdas de miel
+      - 1 chorrito de extracto de vainilla
+      - Canela molida al gusto
 adjustments: []
-hasAdjustments: false
 servings: 4
 totalTime: 40 min
 calories: 565
@@ -20,31 +45,6 @@ protein: 33
 carbs: 67
 fat: 17
 ---
-
-## Ingredientes
-
-### Base de Avena Horneada
-- 2 a 3 plátanos maduros machacados
-- 2 huevos
-- ¾ taza de leche de tu preferencia
-- ½ taza de yogurt griego
-- 2 tazas de avena en hojuelas
-- 2 scoops de proteína de vainilla en polvo (~60 g)
-- 1 taza de zanahoria rallada
-- ½ taza de nueces o pecanas picadas
-- 2 cdas de miel o maple syrup
-- 1 cdta de canela molida
-- ¼ cdta de jengibre molido
-- ¼ cdta de nuez moscada
-- 1 cdta de polvo para hornear
-- Pizca de sal
-
-### Cobertura (Frosting Proteico)
-- 1 taza de queso cottage
-- 2 cdas de yogurt griego
-- 2 cdas de miel
-- 1 chorrito de extracto de vainilla
-- Canela molida al gusto
 
 ## Método
 

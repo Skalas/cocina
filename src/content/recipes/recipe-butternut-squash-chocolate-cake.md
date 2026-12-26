@@ -12,8 +12,19 @@ tags:
   - baking
   - meal-prep
 creator: Recipe Reel
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      - 500 g de butternut squash (calabaza moscada), horneada y hecha puré
+      - 250 mL de claras de huevo
+      - 35 g de cacao en polvo sin azúcar
+      - 25 g de harina de avena (avena molida)
+      - 50 g de chispas de chocolate
+      - 60–80 g de edulcorante/endulzante (al gusto)
+      - 1 cdta de extracto de vainilla
+      - ½ cdta de polvo para hornear
+      - 1 pizca de sal
 adjustments: []
-hasAdjustments: false
 ---
 
 ## Información Nutricional (por porción)
@@ -23,18 +34,6 @@ hasAdjustments: false
 - **Proteína:** 9 g 
 - **Grasa:** 4 g
 - **Carbohidratos:** 26 g
-
-## Ingredientes
-
-- 500 g de butternut squash (calabaza moscada), horneada y hecha puré
-- 250 mL de claras de huevo
-- 35 g de cacao en polvo sin azúcar
-- 25 g de harina de avena (avena molida)
-- 50 g de chispas de chocolate
-- 60–80 g de edulcorante/endulzante (al gusto)
-- 1 cdta de extracto de vainilla
-- ½ cdta de polvo para hornear
-- 1 pizca de sal
 
 ## Método
 

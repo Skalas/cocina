@@ -5,6 +5,28 @@ created: '2026-05-19'
 updated: '2026-05-19'
 tags:
   - dessert
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      ### Ingredientes Secos
+
+      * Harina: 300g
+      * Azúcar: 130g
+      * Polvo de hornear: 12g
+      * Bicarbonato: 4.5g
+      * Sal: 2g
+      * Canela: 9g
+      * Nuez moscada: 1.5g
+      ### Ingredientes Húmedos
+
+      * Aceite: 210g
+      * Yogurt griego: 130g
+      * Huevos: 140g (~2.5 huevos grandes)
+      * Vainilla: 10g
+      ### Ingredientes Frescos
+
+      * Zanahoria rallada: 330g
+      Peso total de ingredientes: 1,279g
 adjustments:
   - heading: Notas de Preparación
     body: |-
@@ -21,32 +43,9 @@ adjustments:
       Fecha de registro: 19 septiembre 2025
 
       Calculado con análisis nutricional detallado por ingrediente
-hasAdjustments: true
 ---
 
 Tiempo: 45-50 min
-
-## Ingredientes
-
-### Ingredientes Secos
-
-* Harina: 300g
-* Azúcar: 130g
-* Polvo de hornear: 12g
-* Bicarbonato: 4.5g
-* Sal: 2g
-* Canela: 9g
-* Nuez moscada: 1.5g
-### Ingredientes Húmedos
-
-* Aceite: 210g
-* Yogurt griego: 130g
-* Huevos: 140g (~2.5 huevos grandes)
-* Vainilla: 10g
-### Ingredientes Frescos
-
-* Zanahoria rallada: 330g
-Peso total de ingredientes: 1,279g
 
 ## Información Nutricional Completa
 

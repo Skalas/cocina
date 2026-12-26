@@ -15,8 +15,15 @@ creator: '@coconutandbliss'
 source: Instagram Reel
 originUrl: https://www.instagram.com/coconutandbliss/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      - 2x Wraps/Tortillas low-carb (ej. Simpsons Pantry u otra marca baja en carbs)
+      - Queso crema (capa delgada)
+      - Estevia y canela en polvo (al gusto)
+      - 1 cda de mantequilla derretida
+      - 1 scoop de proteína en polvo + un chorrito de agua (para el glaseado)
 adjustments: []
-hasAdjustments: false
 ---
 
 ## Información Nutricional (por porción)
@@ -25,14 +32,6 @@ hasAdjustments: false
 - **Proteína:** 39 g 
 - **Fibra:** 22 g
 - **Grasa:** Baja/Moderada
-
-## Ingredientes
-
-- 2x Wraps/Tortillas low-carb (ej. Simpsons Pantry u otra marca baja en carbs)
-- Queso crema (capa delgada)
-- Estevia y canela en polvo (al gusto)
-- 1 cda de mantequilla derretida
-- 1 scoop de proteína en polvo + un chorrito de agua (para el glaseado)
 
 ## Método
 

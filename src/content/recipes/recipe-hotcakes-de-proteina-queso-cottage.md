@@ -12,6 +12,15 @@ creator: '@fernandagilg'
 source: Instagram Reel
 originUrl: https://www.instagram.com/fernandagilg/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      * 2 huevos
+      * 1/2 taza de harina de almendra
+      * 1 cdta polvo para hornear
+      * Pizca de sal
+      * 200 grs de queso cottage @lyncottoficial
+      * 2 cdas de monk fruit
 adjustments:
   - heading: Notas Importantes
     body: |-
@@ -45,17 +54,7 @@ adjustments:
       * Meal prep: Se pueden hacer con anticipación y recalentar
       * Post-workout: Balance de proteína y carbohidratos
       * Antojos dulces: Satisface sin azúcar procesada
-hasAdjustments: true
 ---
-
-## Ingredientes
-
-* 2 huevos
-* 1/2 taza de harina de almendra
-* 1 cdta polvo para hornear
-* Pizca de sal
-* 200 grs de queso cottage @lyncottoficial
-* 2 cdas de monk fruit
 
 ## Método
 

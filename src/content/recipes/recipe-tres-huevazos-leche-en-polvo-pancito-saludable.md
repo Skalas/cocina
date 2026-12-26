@@ -15,6 +15,14 @@ creator: '@dondaviking'
 source: Instagram Reel
 originUrl: https://www.instagram.com/dondaviking/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      * 👉 3 huevos L
+      * 👉 150gr leche en polvo
+      * 👉 5gr polvo de hornear
+      * 👉 sal
+      * 👉 sésamo
 adjustments:
   - heading: Notas Importantes
     body: |-
@@ -57,16 +65,7 @@ adjustments:
       * Dietas low-carb: Sin harinas tradicionales
       * Celíacos: Naturalmente sin gluten
       * Versatilidad: Sirve para múltiples comidas
-hasAdjustments: true
 ---
-
-## Ingredientes
-
-* 👉 3 huevos L
-* 👉 150gr leche en polvo
-* 👉 5gr polvo de hornear
-* 👉 sal
-* 👉 sésamo
 
 ## Tiempos de Cocción
 

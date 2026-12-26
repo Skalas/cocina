@@ -1,12 +1,19 @@
 // Vault SSOT -> src/content/recipes. Never hand-edit the generated files.
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { dump, load } from 'js-yaml';
+import sharp from 'sharp';
 
 const vaultRoot = process.env.VAULT_PATH ?? join(homedir(), 'Documents', 'Obsidian Vault');
 const sourceDirectory = join(vaultRoot, 'library', 'recipes');
+const sourceImageDirectory = join(sourceDirectory, 'images');
 const targetDirectory = new URL('../src/content/recipes/', import.meta.url);
+const targetImageDirectory = new URL('../public/images/recipes/', import.meta.url);
+const PUBLIC_IMAGE_PATH = '/images/recipes';
+const IMAGE_EXTENSIONS = ['.webp', '.jpg', '.jpeg', '.png'];
+const IMAGE_QUALITY = 86;
 
 const DESCRIPTION_MAX_LENGTH = 400;
 const DESCRIPTION_MIN_PARAGRAPH = 35;
@@ -24,6 +31,7 @@ const WIKILINK = /\[\[([^\]|]+)(?:\|([^\]]+))?]]/g;
 const MARKDOWN_LINK = /\[([^\]]+)]\(([^)]+)\)/g;
 const DESCRIPTION_HEADING = /^(?:description|descripci[oó]n)$/i;
 const TAGS_HEADING = /^tags$/i;
+const INGREDIENTS_HEADING = /^(?:ingredientes|ingredients)\b/i;
 const ADJUSTMENT_HEADING =
   /^(?:ajustes|modificaci[oó]n(?:es)?|notas(?:\s+importantes|\s+y\s+tips)?|variaciones(?:\s+posibles)?|tips(?:\s+del\s+creator)?|notes|adaptaciones|creator.?s\s+swaps|consejos|optimizaciones)/i;
 const ALLOWED_URL_PROTOCOLS = new Set(['http:', 'https:']);
@@ -182,6 +190,13 @@ function extractAdjustments(sections) {
     .filter(({ body }) => body.length > 0);
 }
 
+function extractIngredients(sections) {
+  return sections
+    .filter(({ heading }) => INGREDIENTS_HEADING.test(heading))
+    .map(({ heading, content }) => ({ heading, body: stripVaultNoise(content) }))
+    .filter(({ body }) => body.length > 0);
+}
+
 function buildDescription(descriptionSection, preambleParagraphs) {
   const candidate =
     paragraphsOf(descriptionSection ?? '').find(isProse) ?? preambleParagraphs.find(isProse);
@@ -202,12 +217,13 @@ function composeBody(preambleParagraphs, recipeSections) {
   return stripVaultNoise([preamble, ...sections].filter(Boolean).join('\n\n'));
 }
 
-function normalizeRecipe(fileName, source) {
+function parseNote(fileName, source) {
   const frontmatterMatch = source.match(FRONTMATTER);
   if (!frontmatterMatch) throw new Error(`${fileName}: missing YAML frontmatter`);
+  return { frontmatter: load(frontmatterMatch[1]) ?? {}, rawBody: source.slice(frontmatterMatch[0].length) };
+}
 
-  const frontmatter = load(frontmatterMatch[1]) ?? {};
-  const rawBody = source.slice(frontmatterMatch[0].length);
+function normalizeRecipe(fileName, { frontmatter, rawBody }, imagePath) {
   const title =
     frontmatter.title ?? toStringArray(frontmatter.aliases)[0] ?? firstMatch(rawBody, [/^#\s+(.+)$/m]);
   if (!title) throw new Error(`${fileName}: could not determine a title`);
@@ -218,11 +234,13 @@ function normalizeRecipe(fileName, source) {
   const { preamble, sections } = splitSections(body);
   const descriptionSection = sections.find(({ heading }) => DESCRIPTION_HEADING.test(heading));
   const adjustments = extractAdjustments(sections);
+  const ingredients = extractIngredients(sections);
   const recipeSections = sections.filter(
     ({ heading }) =>
       !DESCRIPTION_HEADING.test(heading) &&
       !TAGS_HEADING.test(heading) &&
-      !ADJUSTMENT_HEADING.test(heading),
+      !ADJUSTMENT_HEADING.test(heading) &&
+      !INGREDIENTS_HEADING.test(heading),
   );
 
   let preambleParagraphs = paragraphsOf(preamble);
@@ -240,8 +258,9 @@ function normalizeRecipe(fileName, source) {
     updated: frontmatter.updated ?? frontmatter.created ?? frontmatter.date,
     tags: normalizeTags(frontmatter),
     ...extractOrigin(frontmatter, rawBody),
+    image: imagePath,
+    ingredients,
     adjustments,
-    hasAdjustments: adjustments.length > 0,
     servings: frontmatter.servings,
     totalTime: frontmatter.total_time,
     calories: frontmatter.calories,
@@ -257,6 +276,43 @@ function normalizeRecipe(fileName, source) {
   return `---\n${yaml}\n---\n\n${recipeBody}\n`;
 }
 
+function findImage(slug, availableImages) {
+  return IMAGE_EXTENSIONS.map((extension) => `${slug}${extension}`).find((name) => availableImages.has(name));
+}
+
+async function listSourceImages() {
+  try {
+    return new Set(await readdir(sourceImageDirectory));
+  } catch (error) {
+    if (error.code === 'ENOENT') return new Set();
+    throw error;
+  }
+}
+
+const ENCODERS = {
+  '.jpg': (image) => image.jpeg({ quality: IMAGE_QUALITY, mozjpeg: true }),
+  '.jpeg': (image) => image.jpeg({ quality: IMAGE_QUALITY, mozjpeg: true }),
+  '.webp': (image) => image.webp({ quality: IMAGE_QUALITY }),
+  '.png': (image) => image.png(),
+};
+
+/** Re-encode instead of copying: auto-orients and drops all EXIF/GPS/camera metadata. */
+async function syncImage(slug, sourceName) {
+  const extension = extname(sourceName).toLowerCase();
+  const targetName = `${slug}${extension}`;
+  const encode = ENCODERS[extension];
+  const image = sharp(join(sourceImageDirectory, sourceName)).rotate();
+  await encode(image).toFile(fileURLToPath(new URL(targetName, targetImageDirectory)));
+  return targetName;
+}
+
+async function removeStaleImages(keep) {
+  const existing = await readdir(targetImageDirectory);
+  const stale = existing.filter((file) => !keep.has(file));
+  await Promise.all(stale.map((file) => unlink(new URL(file, targetImageDirectory))));
+  return stale.length;
+}
+
 async function removeStaleRecipes(keep) {
   const existing = (await readdir(targetDirectory)).filter((file) => file.endsWith('.md'));
   const stale = existing.filter((file) => !keep.has(file));
@@ -265,13 +321,26 @@ async function removeStaleRecipes(keep) {
 }
 
 await mkdir(targetDirectory, { recursive: true });
+await mkdir(targetImageDirectory, { recursive: true });
 const files = (await readdir(sourceDirectory)).filter((file) => file.endsWith('.md')).sort();
 assertUniqueSlugs(files);
+const availableImages = await listSourceImages();
+const syncedImages = new Set();
 
 for (const fileName of files) {
   const source = await readFile(join(sourceDirectory, fileName), 'utf8');
-  await writeFile(new URL(fileName, targetDirectory), normalizeRecipe(fileName, source), 'utf8');
+  const slug = recipeSlug(fileName);
+  const note = parseNote(fileName, source);
+  const sourceImage = findImage(slug, availableImages);
+  const imageName = sourceImage ? await syncImage(slug, sourceImage) : undefined;
+  if (imageName) syncedImages.add(imageName);
+  const imagePath = imageName ? `${PUBLIC_IMAGE_PATH}/${imageName}` : undefined;
+  await writeFile(new URL(fileName, targetDirectory), normalizeRecipe(fileName, note, imagePath), 'utf8');
 }
 const removed = await removeStaleRecipes(new Set(files));
+const removedImages = await removeStaleImages(syncedImages);
 
-console.log(`Synced ${files.length} recipes from ${sourceDirectory} (removed ${removed} stale)`);
+console.log(
+  `Synced ${files.length} recipes (${syncedImages.size} with photo) from ${sourceDirectory} ` +
+    `(removed ${removed} stale recipes, ${removedImages} stale images)`,
+);

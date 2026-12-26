@@ -8,8 +8,26 @@ tags:
   - high-protein
   - brownies
   - baking
+ingredients:
+  - heading: Ingredients
+    body: |-
+      ### Dry ingredients
+      - 80g plain flour (2.8oz)
+      - 20g cocoa powder (0.7oz)
+      - 65g chocolate protein powder (2.3oz)
+      - 10g sweetener of choice (0.35oz)
+      - Pinch of Himalayan salt
+
+      ### Wet ingredients
+      - 150ml egg whites (5.1fl oz)
+      - 2 large eggs
+      - 100g cottage cheese (3.5oz)
+      - 20g Apple Sauce (0.67oz)
+      - 20ml maple syrup (0.67fl oz)
+      - 5ml vanilla extract (0.17fl oz)
+
+      *(Optional: Add additional choc chips if you have the calories to play with)*
 adjustments: []
-hasAdjustments: false
 servings: 9
 calories: 99
 protein: 11
@@ -28,25 +46,6 @@ nutritionNote: Values reported by the original recipe; not independently verifie
 - **Carbs:** 8g
 - **Fat:** 2g
 *(Note: Entire batch has over 100g of protein)*
-
-## Ingredients
-
-### Dry ingredients
-- 80g plain flour (2.8oz)
-- 20g cocoa powder (0.7oz)
-- 65g chocolate protein powder (2.3oz)
-- 10g sweetener of choice (0.35oz)
-- Pinch of Himalayan salt
-
-### Wet ingredients
-- 150ml egg whites (5.1fl oz)
-- 2 large eggs
-- 100g cottage cheese (3.5oz)
-- 20g Apple Sauce (0.67oz)
-- 20ml maple syrup (0.67fl oz)
-- 5ml vanilla extract (0.17fl oz)
-
-*(Optional: Add additional choc chips if you have the calories to play with)*
 
 ## How to make it
 

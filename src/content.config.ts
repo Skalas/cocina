@@ -3,6 +3,9 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const quantity = z.union([z.string(), z.number()]).optional();
+const markdownSections = z
+  .array(z.object({ heading: z.string().min(1), body: z.string().min(1) }))
+  .default([]);
 
 const recipes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/recipes' }),
@@ -17,10 +20,9 @@ const recipes = defineCollection({
     source: z.string().optional(),
     originUrl: z.url({ protocol: /^https?$/ }).optional(),
     originType: z.enum(['recipe', 'creator']).optional(),
-    adjustments: z
-      .array(z.object({ heading: z.string().min(1), body: z.string().min(1) }))
-      .default([]),
-    hasAdjustments: z.boolean().default(false),
+    image: z.string().regex(/^\/images\/recipes\/[\w-]+\.(?:webp|jpe?g|png)$/).optional(),
+    ingredients: markdownSections,
+    adjustments: markdownSections,
     servings: quantity,
     totalTime: quantity,
     calories: quantity,

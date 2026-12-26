@@ -16,19 +16,19 @@ const disclaimer = data.nutritionBasis
   : 'aproximados; varían según marcas y porciones.';
 ---
 
-<section aria-labelledby="macros-title">
+<section aria-labelledby="macros-title" class="hairline-box bg-[color:var(--surface)] p-5 sm:p-6">
   <h2 id="macros-title" class="eyebrow">Información nutricional</h2>
-  <dl class="mt-3 grid grid-cols-2 border-l border-t border-[color:var(--border)] sm:grid-cols-4">
+  <dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
     {
       MACROS.map(({ key, label, unit }) => (
-        <div class="border-b border-r border-[color:var(--border)] p-4">
+        <div class="min-w-0 border-t border-[color:var(--border)] pt-2">
           <dt class="text-xs text-[color:var(--text-muted)]">{label}</dt>
-          <dd class="mt-1 font-mono text-xl tabular-nums text-[color:var(--text)]">
+          <dd class="mt-0.5 font-mono text-lg tabular-nums text-[color:var(--text)]">
             {hasValue(data[key]) ? (
               <>
                 {isApproximate(data) && '~'}
                 {data[key]}
-                <span class="ml-1 text-sm text-[color:var(--text-muted)]">{unit}</span>
+                <span class="ml-0.5 text-xs text-[color:var(--text-muted)]">{unit}</span>
               </>
             ) : (
               <span class="text-[color:var(--text-muted)]">n/d</span>
@@ -38,6 +38,6 @@ const disclaimer = data.nutritionBasis
       ))
     }
   </dl>
-  <p class="mt-2 text-xs text-[color:var(--text-muted)]">{scope}, {disclaimer}</p>
+  <p class="mt-3 text-xs text-[color:var(--text-muted)]">{scope}, {disclaimer}</p>
   {data.nutritionNote && <p class="mt-1 text-xs text-[color:var(--text-muted)]">{data.nutritionNote}</p>}
 </section>

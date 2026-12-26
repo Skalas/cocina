@@ -12,6 +12,25 @@ creator: '@fairfiteats'
 source: Instagram Reel
 originUrl: https://www.instagram.com/fairfiteats/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      ### For the Dough:
+
+      * Self Rising Flour (500g)
+      * Greek Yogurt (0% Fat) (520g)
+      * 1 Tbsp Garlic Salt (15g)
+      * 1 Tbsp Italian Seasoning (8g)
+      ### For the Filling:
+
+      * Turkey Pepperoni (300g)
+      * 5 Cups Fat Free Mozzarella (560g)
+      * 1.25 Cup Tomato Sauce (300g)
+      ### High Protein Ranch (opcional):
+
+      * 1 Cup Greek Yogurt (225g)
+      * 3 Tbsps Ranch Seasoning (21g)
+      * 0.25 Cup Fat Free Milk (60g)
 adjustments:
   - heading: Notas Importantes
     body: |-
@@ -51,7 +70,6 @@ adjustments:
       * Lunch box: Fácil de transportar y calentar
       * Post-workout: Excelente balance de macros
       * Kids-friendly: Formato divertido y familiar
-hasAdjustments: true
 servings: 10
 calories: 350
 protein: 40
@@ -72,25 +90,6 @@ nutritionNote: Values reported by the original recipe; not independently verifie
 ## Rendimiento
 
 * Makes 10 Hot Pockets
-
-## Ingredientes
-
-### For the Dough:
-
-* Self Rising Flour (500g)
-* Greek Yogurt (0% Fat) (520g)
-* 1 Tbsp Garlic Salt (15g)
-* 1 Tbsp Italian Seasoning (8g)
-### For the Filling:
-
-* Turkey Pepperoni (300g)
-* 5 Cups Fat Free Mozzarella (560g)
-* 1.25 Cup Tomato Sauce (300g)
-### High Protein Ranch (opcional):
-
-* 1 Cup Greek Yogurt (225g)
-* 3 Tbsps Ranch Seasoning (21g)
-* 0.25 Cup Fat Free Milk (60g)
 
 ## Método
 

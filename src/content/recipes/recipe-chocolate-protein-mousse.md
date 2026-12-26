@@ -11,6 +11,17 @@ tags:
   - meal-prep
   - fitness
 source: Instagram Reel
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      - 150g dates (dátiles)
+      - 60g chia seeds (semillas de chía)
+      - 30g cocoa powder (cocoa en polvo)
+      - 400g 0% Greek yoghurt (yogur griego 0% grasa)
+      - 150ml milk (leche)
+      - 1 scoop whey protein (proteína de suero de leche)
+      - 5g vanilla extract (extracto de vainilla)
+      - Pinch of salt (pizca de sal)
 adjustments:
   - heading: Notas
     body: >-
@@ -21,7 +32,6 @@ adjustments:
       como topping para un toque crujiente.
 
       - **Categorías:** high-protein | meal-prep | fitness
-hasAdjustments: true
 servings: 3
 calories: 400
 protein: 29
@@ -31,17 +41,6 @@ nutritionBasis: source_provided_approximate
 nutritionScope: per portion
 nutritionNote: Approximate values reported by the original recipe; not independently verified.
 ---
-
-## Ingredientes
-
-- 150g dates (dátiles)
-- 60g chia seeds (semillas de chía)
-- 30g cocoa powder (cocoa en polvo)
-- 400g 0% Greek yoghurt (yogur griego 0% grasa)
-- 150ml milk (leche)
-- 1 scoop whey protein (proteína de suero de leche)
-- 5g vanilla extract (extracto de vainilla)
-- Pinch of salt (pizca de sal)
 
 ## Método
 

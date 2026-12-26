@@ -15,6 +15,64 @@ creator: '@nickkaz.fit'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DfXU52DlGI3/
 originType: recipe
+image: /images/recipes/low-calorie-high-protein-chocolate-brownie-banana-bread.jpg
+ingredients:
+  - heading: Ingredientes
+    body: >-
+      ### Masa de Plátano (Banana Batter) — Húmedos
+
+      - 3 medium bananas, mashed (3 plátanos medianos maduros, machacados)
+
+      - 170 g (3/4 cup) 0% Greek yogurt (yogurt griego 0% grasa sin azúcar)
+
+      - 120 mL (1/2 cup) unsweetened almond milk (leche de almendra sin azúcar)
+
+      - 60 mL (1/4 cup) egg whites (claras de huevo)
+
+
+      ### Masa de Plátano (Banana Batter) — Secos
+
+      - 120 g (1 cup) oat flour (harina de avena)
+
+      - 60 g (~2 scoops) vanilla casein protein powder (proteína de caseína sabor vainilla)
+
+      - 30 g (~1 scoop) vanilla whey protein powder (proteína whey sabor vainilla)
+
+      - 60 g (1/4 cup) granulated sugar substitute (endulzante granulado sin calorías)
+
+
+      ### Masa de Brownie (Chocolate Brownie Batter) — Húmedos
+
+      - 1 medium egg (1 huevo mediano entero)
+
+      - 30 g (2 tbsp) egg whites (claras de huevo)
+
+      - 85 g (3/8 cup) 0% Greek yogurt (yogurt griego 0% grasa)
+
+      - 7.5 g (1/2 tbsp) coconut oil, melted (aceite de coco derretido)
+
+      - 2.5 mL (1/2 tsp) vanilla extract, optional (extracto de vainilla, opcional)
+
+
+      ### Masa de Brownie (Chocolate Brownie Batter) — Secos
+
+      - 90–100 g (3/4 cup) granulated 1:1 sugar substitute (endulzante 1:1 granulado tipo Swerve o
+      Lakanto)
+
+      - 17 g all-purpose flour (harina de trigo todo uso)
+
+      - 22 g cocoa powder (cacao en polvo sin azúcar)
+
+      - 25 g chocolate protein powder (proteína en polvo sabor chocolate)
+
+      - 1.5 g (~1/3 tsp) baking powder (polvo para hornear)
+
+      - Pinch of salt (pizca de sal)
+
+
+      ### Topping Opcional (no incluido en macros)
+
+      - Trozos o chispas de chocolate oscuro para espolvorear arriba
 adjustments:
   - heading: Notas
     body: >-
@@ -29,7 +87,6 @@ adjustments:
       rebanada), así que comer varias rebanadas de golpe puede pesar en la digestión. Si usas
       alulosa pura, dora mucho más rápido (cubre con aluminio al min 35–40) y la costra queda más
       suave.
-hasAdjustments: true
 servings: 8
 totalTime: 70 min
 calories: 207
@@ -37,38 +94,6 @@ protein: 20
 carbs: 25
 fat: 3.8
 ---
-
-## Ingredientes
-
-### Masa de Plátano (Banana Batter) — Húmedos
-- 3 medium bananas, mashed (3 plátanos medianos maduros, machacados)
-- 170 g (3/4 cup) 0% Greek yogurt (yogurt griego 0% grasa sin azúcar)
-- 120 mL (1/2 cup) unsweetened almond milk (leche de almendra sin azúcar)
-- 60 mL (1/4 cup) egg whites (claras de huevo)
-
-### Masa de Plátano (Banana Batter) — Secos
-- 120 g (1 cup) oat flour (harina de avena)
-- 60 g (~2 scoops) vanilla casein protein powder (proteína de caseína sabor vainilla)
-- 30 g (~1 scoop) vanilla whey protein powder (proteína whey sabor vainilla)
-- 60 g (1/4 cup) granulated sugar substitute (endulzante granulado sin calorías)
-
-### Masa de Brownie (Chocolate Brownie Batter) — Húmedos
-- 1 medium egg (1 huevo mediano entero)
-- 30 g (2 tbsp) egg whites (claras de huevo)
-- 85 g (3/8 cup) 0% Greek yogurt (yogurt griego 0% grasa)
-- 7.5 g (1/2 tbsp) coconut oil, melted (aceite de coco derretido)
-- 2.5 mL (1/2 tsp) vanilla extract, optional (extracto de vainilla, opcional)
-
-### Masa de Brownie (Chocolate Brownie Batter) — Secos
-- 90–100 g (3/4 cup) granulated 1:1 sugar substitute (endulzante 1:1 granulado tipo Swerve o Lakanto)
-- 17 g all-purpose flour (harina de trigo todo uso)
-- 22 g cocoa powder (cacao en polvo sin azúcar)
-- 25 g chocolate protein powder (proteína en polvo sabor chocolate)
-- 1.5 g (~1/3 tsp) baking powder (polvo para hornear)
-- Pinch of salt (pizca de sal)
-
-### Topping Opcional (no incluido en macros)
-- Trozos o chispas de chocolate oscuro para espolvorear arriba
 
 ## Método
 

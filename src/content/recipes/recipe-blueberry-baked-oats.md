@@ -13,35 +13,35 @@ creator: '@adamwolfefitness (Adam Wolfe | Fitness)'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/Dg-QWwxKemg/
 originType: recipe
+image: /images/recipes/blueberry-baked-oats.jpg
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      - 3½ cups old-fashioned rolled oats
+      - 2 ripe bananas (236g peeled)
+      - 2 large eggs
+      - 2 cups liquid egg whites
+      - 2 cups nonfat Greek yogurt
+      - 2 tsp baking powder
+      - 3 tsp vanilla extract
+      - 1 tsp cinnamon
+      - ¼ tsp salt
+      - ¼ cup zero calorie sweetener
+
+      ### Blueberry topping
+      - 3 cups blueberries
+      - 2 tbsp water
+      - 3 tbsp chia seeds
+      - 2 tsp lemon juice
+      - 1 tsp vanilla extract
+      - 2 tbsp zero calorie sweetener
 adjustments: []
-hasAdjustments: false
 servings: 6
 calories: 472
 protein: 39
 carbs: 63
 fat: 6
 ---
-
-## Ingredientes
-
-- 3½ cups old-fashioned rolled oats
-- 2 ripe bananas (236g peeled)
-- 2 large eggs
-- 2 cups liquid egg whites
-- 2 cups nonfat Greek yogurt
-- 2 tsp baking powder
-- 3 tsp vanilla extract
-- 1 tsp cinnamon
-- ¼ tsp salt
-- ¼ cup zero calorie sweetener
-
-### Blueberry topping
-- 3 cups blueberries
-- 2 tbsp water
-- 3 tbsp chia seeds
-- 2 tsp lemon juice
-- 1 tsp vanilla extract
-- 2 tbsp zero calorie sweetener
 
 ## Método
 

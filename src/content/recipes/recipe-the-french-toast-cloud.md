@@ -8,6 +8,13 @@ tags:
   - easy
   - high-protein
 creator: '@thejosephabell via @mattwest_roadtoaesthetics'
+ingredients:
+  - heading: Ingredients
+    body: |-
+      * 250g Vanilla YoPro
+      * 3 eggs
+      * 60ml egg whites
+      * 50g cornstarch
 adjustments:
   - heading: Creator's Swaps/Modifications
     body: |-
@@ -21,15 +28,7 @@ adjustments:
       * Don't forget the caramel sauce and icing sugar for best results
       * High protein content makes it very satisfying
       * Great macro profile for a dessert-like meal
-hasAdjustments: true
 ---
-
-## Ingredients
-
-* 250g Vanilla YoPro
-* 3 eggs
-* 60ml egg whites
-* 50g cornstarch
 
 ## Optional toppings
 

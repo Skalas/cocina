@@ -10,6 +10,19 @@ tags:
   - easy
   - high-protein
 source: Reel de Instagram
+ingredients:
+  - heading: Ingredientes (Rinde 4 porciones)
+    body: |-
+      * 400 g de pechuga de pollo
+      * 185 g de arroz basmati
+      * 1 cebolla morada mediana
+      * 150 g de hojas de espinaca baby
+      * 350 g de caldo de pollo
+      * 40 g de pesto verde
+      * 225 g de queso cottage bajo en grasa
+      * 100 g de mozzarella light
+      * 1 cdta de ajo en polvo
+      * Sal y pimienta
 adjustments:
   - heading: Notas Importantes
     body: >-
@@ -68,7 +81,6 @@ adjustments:
       * Post‑entrenamiento: Excelente balance de macros para recuperación
 
       * Comfort food saludable: Satisface sin exceso de calorías
-hasAdjustments: true
 servings: 4
 calories: 498
 protein: 50
@@ -78,19 +90,6 @@ nutritionBasis: source_provided
 nutritionScope: per portion
 nutritionNote: Values reported by the original recipe; not independently verified.
 ---
-
-## Ingredientes (Rinde 4 porciones)
-
-* 400 g de pechuga de pollo
-* 185 g de arroz basmati
-* 1 cebolla morada mediana
-* 150 g de hojas de espinaca baby
-* 350 g de caldo de pollo
-* 40 g de pesto verde
-* 225 g de queso cottage bajo en grasa
-* 100 g de mozzarella light
-* 1 cdta de ajo en polvo
-* Sal y pimienta
 
 ## Método
 

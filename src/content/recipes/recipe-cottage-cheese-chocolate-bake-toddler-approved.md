@@ -12,6 +12,16 @@ originalCreator: '@thechefoutwest'
 source: Instagram Reel
 originUrl: https://www.instagram.com/taytay_xx/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      * 1 cup cottage cheese
+      * 1 cup full fat Greek yogurt
+      * 2 eggs
+      * 1/4 cup cocoa powder
+      * 1/4 cup maple syrup or honey (la creadora usó maple syrup)
+      * 2 tbsp corn starch
+      * 1 tsp vanilla
 adjustments:
   - heading: Notas Importantes
     body: |-
@@ -45,18 +55,7 @@ adjustments:
       * Meal prep: Necesita hacerse con anticipación
       * Postre fitness: Satisface antojos de chocolate
       * Snack proteico: Alternativa a brownies tradicionales
-hasAdjustments: true
 ---
-
-## Ingredientes
-
-* 1 cup cottage cheese
-* 1 cup full fat Greek yogurt
-* 2 eggs
-* 1/4 cup cocoa powder
-* 1/4 cup maple syrup or honey (la creadora usó maple syrup)
-* 2 tbsp corn starch
-* 1 tsp vanilla
 
 ## Método
 

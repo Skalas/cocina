@@ -2,21 +2,25 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RecipeCard from '../components/RecipeCard.astro';
-import { ADJUSTED_FILTER, TAG_FILTERS } from '../consts';
-import { hasAdjustments, sortByTitle } from '../lib/recipes';
+import RecipeRow from '../components/RecipeRow.astro';
+import { DATA_FILTERS, TAG_FILTERS } from '../consts';
+import { hasPhoto, recipeFilterIds, sortByTitle } from '../lib/recipes';
 
+const EAGER_CARD_COUNT = 6;
 const recipes = sortByTitle(await getCollection('recipes'));
 const total = recipes.length;
-const adjustedCount = recipes.filter(({ data }) => hasAdjustments(data)).length;
-const tagFilters = TAG_FILTERS.map((filter) => ({
-  ...filter,
-  count: recipes.filter(({ data }) => filter.tags.some((tag) => data.tags.includes(tag))).length,
-})).filter(({ count }) => count > 0);
+const showcase = recipes.filter(hasPhoto);
+const archive = recipes.filter((recipe) => !hasPhoto(recipe));
+
+const countMatching = (id: string) => recipes.filter(({ data }) => recipeFilterIds(data).includes(id)).length;
 const filters = [
   { id: '', label: 'Todas', count: total },
-  { id: ADJUSTED_FILTER, label: 'Con ajustes', count: adjustedCount },
-  ...tagFilters,
-];
+  ...[DATA_FILTERS.adjusted, ...TAG_FILTERS].map(({ id, label }) => ({
+    id,
+    label,
+    count: countMatching(id),
+  })),
+].filter(({ count }) => count > 0);
 ---
 
 <BaseLayout>
@@ -64,9 +68,43 @@ const filters = [
       </div>
     </section>
 
-    <ul class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-recipe-grid>
-      {recipes.map((recipe) => <RecipeCard recipe={recipe} />)}
-    </ul>
+    {
+      showcase.length > 0 && (
+        <section aria-labelledby="showcase-title" class="mt-10" data-recipe-tier>
+          <div class="flex items-baseline justify-between gap-4 border-b border-[color:var(--border)] pb-3">
+            <h2 id="showcase-title" class="font-display text-2xl font-bold text-[color:var(--text)]">
+              Con foto en mesa
+            </h2>
+            <p class="font-mono text-xs tabular-nums text-[color:var(--text-muted)]" data-tier-count>
+              {showcase.length}
+            </p>
+          </div>
+          <ul class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {showcase.map((recipe, index) => (
+              <RecipeCard recipe={recipe} eager={index < EAGER_CARD_COUNT} priority={index === 0} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      archive.length > 0 && (
+        <section aria-labelledby="archive-title" class="mt-14" data-recipe-tier>
+          <div class="flex items-baseline justify-between gap-4 border-b border-[color:var(--text)] pb-3">
+            <h2 id="archive-title" class="font-display text-2xl font-bold text-[color:var(--text)]">
+              Archivo del cuaderno
+            </h2>
+            <p class="font-mono text-xs tabular-nums text-[color:var(--text-muted)]" data-tier-count>
+              {archive.length}
+            </p>
+          </div>
+          <ul class="grid grid-cols-1 md:grid-cols-2 md:gap-x-10">
+            {archive.map((recipe) => <RecipeRow recipe={recipe} />)}
+          </ul>
+        </section>
+      )
+    }
 
     <div class="hairline-box mt-8 hidden p-8 text-center" data-recipe-empty>
       <p class="font-display text-lg font-semibold">No hay recetas con esa búsqueda.</p>
@@ -85,6 +123,7 @@ const filters = [
 
   const search = document.querySelector<HTMLInputElement>('[data-recipe-search]');
   const cards = [...document.querySelectorAll<HTMLElement>('[data-recipe-card]')];
+  const tiers = [...document.querySelectorAll<HTMLElement>('[data-recipe-tier]')];
   const filterButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-recipe-filter]')];
   const count = document.querySelector<HTMLElement>('[data-recipe-count]');
   const countLabel = document.querySelector<HTMLElement>('[data-recipe-count-label]');
@@ -116,6 +155,12 @@ const filters = [
       const show = matches(card, terms);
       card.hidden = !show;
       if (show) visible += 1;
+    }
+    for (const tier of tiers) {
+      const tierVisible = tier.querySelectorAll('[data-recipe-card]:not([hidden])').length;
+      tier.hidden = tierVisible === 0;
+      const tierCount = tier.querySelector<HTMLElement>('[data-tier-count]');
+      if (tierCount) tierCount.textContent = String(tierVisible);
     }
     for (const button of filterButtons) {
       button.setAttribute('aria-pressed', String((button.dataset.recipeFilter ?? '') === activeFilter));

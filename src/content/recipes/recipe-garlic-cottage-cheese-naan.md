@@ -13,6 +13,13 @@ creator: '@noahperlofit'
 source: Instagram
 originUrl: https://www.instagram.com/noahperlofit/
 originType: creator
+ingredients:
+  - heading: Ingredientes (for 24 Naans)
+    body: |-
+      - 550g Self Rising Flour
+      - 620g Blended Low Fat Cottage Cheese
+      - 2 Tbsp Salt
+      - 3 Tbsp Garlic Paste
 adjustments:
   - heading: Notas
     body: >-
@@ -23,20 +30,12 @@ adjustments:
       nutricional por unidad.
 
       - **Etiquetas:** high-protein meal-prep recipe
-hasAdjustments: true
 servings: 24
 calories: 97
 protein: 5
 carbs: 17
 fat: 1
 ---
-
-## Ingredientes (for 24 Naans)
-
-- 550g Self Rising Flour
-- 620g Blended Low Fat Cottage Cheese
-- 2 Tbsp Salt
-- 3 Tbsp Garlic Paste
 
 ## Método
 

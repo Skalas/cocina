@@ -12,6 +12,30 @@ tags:
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DY-9wvsP3iK/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==
 originType: recipe
+image: /images/recipes/healthy-low-ingredient-protein-cookies.jpg
+ingredients:
+  - heading: Ingredients
+    body: |-
+      ### Dry Ingredients
+      - Plain Flour: 100g (3.5oz)
+      - PB2 Powder: 40g (1.4oz)
+      - Vanilla Protein Powder (Whey/Casein blend): 80g (2.8oz)
+      - Granulated Sweetener: 80g (2.8oz)
+      - Corn Starch: 10g (0.35oz)
+      - Baking Powder: 1/2 tsp
+      - Baking Soda (bi-carb): 1/4 tsp
+      - Instant Coffee: 1/2 tsp
+      - Salt: a pinch
+
+      ### Wet Ingredients
+      - Light Butter: 40g (1.4oz)
+      - Brown Sugar Replacement: 60g (2.1oz)
+      - Unsweetened Applesauce: 135g (4.8oz)
+      - Egg Whites: 200ml (6.8 fl oz)
+      - Vanilla Extract: 1 tbsp (15ml, 0.5 fl oz)
+
+      ### Add-ins
+      - Sugar-Free Dark Chocolate Chips: 80g (2.8oz)
 adjustments:
   - heading: Notes
     body: >-
@@ -20,7 +44,6 @@ adjustments:
 
       - **Cooling:** Do not skip cooling. They continue to set after being removed from the oven and
       get their final texture then.
-hasAdjustments: true
 servings: 12
 calories: 123
 protein: 10
@@ -30,29 +53,6 @@ nutritionBasis: source_provided
 nutritionScope: per cookie
 nutritionNote: Values reported by the original recipe; not independently verified.
 ---
-
-## Ingredients
-
-### Dry Ingredients
-- Plain Flour: 100g (3.5oz)
-- PB2 Powder: 40g (1.4oz)
-- Vanilla Protein Powder (Whey/Casein blend): 80g (2.8oz)
-- Granulated Sweetener: 80g (2.8oz)
-- Corn Starch: 10g (0.35oz)
-- Baking Powder: 1/2 tsp
-- Baking Soda (bi-carb): 1/4 tsp
-- Instant Coffee: 1/2 tsp
-- Salt: a pinch
-
-### Wet Ingredients
-- Light Butter: 40g (1.4oz)
-- Brown Sugar Replacement: 60g (2.1oz)
-- Unsweetened Applesauce: 135g (4.8oz)
-- Egg Whites: 200ml (6.8 fl oz)
-- Vanilla Extract: 1 tbsp (15ml, 0.5 fl oz)
-
-### Add-ins
-- Sugar-Free Dark Chocolate Chips: 80g (2.8oz)
 
 ## Method
 

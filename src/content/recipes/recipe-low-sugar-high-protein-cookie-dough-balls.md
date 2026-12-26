@@ -10,31 +10,31 @@ creator: Facebook Creator
 source: Facebook Reel
 originUrl: https://www.facebook.com/share/r/1DbTYWKqvX/
 originType: recipe
+image: /images/recipes/low-sugar-high-protein-cookie-dough-balls.jpg
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      ### Masa de Galleta
+      - **1/2 taza** Mantequilla de maní natural o mantequilla de anacardo (cashew butter)
+      - **3/4 taza** Harina de almendras
+      - **2 scoops (~60g)** Proteína en polvo sabor vainilla (Whey o Caseína/Plant)
+      - **2 a 3 cdas** Miel de maple pura (o sirope sin azúcar al gusto)
+      - **1 cdta** Extracto de vainilla
+      - **1/4 cdta** Sal marina fina
+      - **1/3 taza** Mini chispas de chocolate (sin azúcar / semi-amargas)
+
+      ### Cobertura de Chocolate
+      - **1/2 taza** Chispas de chocolate semi-amargo o 70%
+      - **1 cdta** Aceite de coco
+
+      ---
 adjustments: []
-hasAdjustments: false
 servings: 12
 totalTime: 25 mins
 calories: 197
 protein: 9
 carbs: 14
 fat: 13
----
-
-## Ingredientes
-
-### Masa de Galleta
-- **1/2 taza** Mantequilla de maní natural o mantequilla de anacardo (cashew butter)
-- **3/4 taza** Harina de almendras
-- **2 scoops (~60g)** Proteína en polvo sabor vainilla (Whey o Caseína/Plant)
-- **2 a 3 cdas** Miel de maple pura (o sirope sin azúcar al gusto)
-- **1 cdta** Extracto de vainilla
-- **1/4 cdta** Sal marina fina
-- **1/3 taza** Mini chispas de chocolate (sin azúcar / semi-amargas)
-
-### Cobertura de Chocolate
-- **1/2 taza** Chispas de chocolate semi-amargo o 70%
-- **1 cdta** Aceite de coco
-
 ---
 
 ## Instrucciones

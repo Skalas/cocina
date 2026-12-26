@@ -12,41 +12,41 @@ creator: '@kickassk8'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DdjOAALzKcg/
 originType: recipe
+image: /images/recipes/kickass-lasagna.jpg
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      ### Base
+      - 2 camotes grandes en rodajas finas (¼ pulgada)
+      - ½ cdta de aceite de aguacate (para engrasar)
+
+      ### Salsa de queso
+      - 2 tazas de queso cottage (2%)
+      - 2 huevos
+      - 1 taza de queso parmesano rallado (¾ taza para licuar, ¼ taza para topping)
+      - ¼ cdta de páprika
+      - ¼ cdta de ajo en polvo
+      - ¼ cdta de cebolla en polvo
+      - Pizca de sal y pimienta negra
+
+      ### Relleno de carne
+      - 2 lb (~900 g) de pavo molido magro (o carne molida 93% magra / pollo)
+      - 1 cebolla amarilla, picada
+      - 4 tomates picados (o 1 lata de 6 oz de pasta de tomate)
+      - 3 dientes de ajo, picados
+      - 2 ½ tazas de champiñones rebanados
+      - 2 cdtas de páprika
+      - ¼ cdta de chile en polvo
+      - 1 cda de condimento italiano
+      - 1 cdta de sal
+      - 1 cdta de pimienta negra
 adjustments: []
-hasAdjustments: false
 servings: 8
 calories: 391
 protein: 36
 carbs: 29
 fat: 15
 ---
-
-## Ingredientes
-
-### Base
-- 2 camotes grandes en rodajas finas (¼ pulgada)
-- ½ cdta de aceite de aguacate (para engrasar)
-
-### Salsa de queso
-- 2 tazas de queso cottage (2%)
-- 2 huevos
-- 1 taza de queso parmesano rallado (¾ taza para licuar, ¼ taza para topping)
-- ¼ cdta de páprika
-- ¼ cdta de ajo en polvo
-- ¼ cdta de cebolla en polvo
-- Pizca de sal y pimienta negra
-
-### Relleno de carne
-- 2 lb (~900 g) de pavo molido magro (o carne molida 93% magra / pollo)
-- 1 cebolla amarilla, picada
-- 4 tomates picados (o 1 lata de 6 oz de pasta de tomate)
-- 3 dientes de ajo, picados
-- 2 ½ tazas de champiñones rebanados
-- 2 cdtas de páprika
-- ¼ cdta de chile en polvo
-- 1 cda de condimento italiano
-- 1 cdta de sal
-- 1 cdta de pimienta negra
 
 ## Método
 

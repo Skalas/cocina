@@ -14,6 +14,15 @@ originalCreator: '@laurennicole_la'
 source: Instagram Reel
 originUrl: https://www.instagram.com/karastevensfitness/
 originType: creator
+ingredients:
+  - heading: Ingredientes Originales
+    body: |-
+      * 170g plain Greek yogurt
+      * 1 large egg
+      * 30g maple syrup
+      * ¼ tsp pure vanilla extract
+      * 1 tsp fresh lemon juice
+      * 40g fresh berries (blueberries or raspberries)
 adjustments:
   - heading: Modificaciones de Kara
     body: |-
@@ -35,17 +44,7 @@ adjustments:
       * El sirope sin azúcar mantiene el sabor dulce sin calorías extra
       * El cream cheese light agrega cremosidad sin demasiada grasa
       * Perfecto para meal prep - se puede hacer varios a la vez
-hasAdjustments: true
 ---
-
-## Ingredientes Originales
-
-* 170g plain Greek yogurt
-* 1 large egg
-* 30g maple syrup
-* ¼ tsp pure vanilla extract
-* 1 tsp fresh lemon juice
-* 40g fresh berries (blueberries or raspberries)
 
 ## Método
 

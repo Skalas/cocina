@@ -16,16 +16,15 @@ creator: '@j.newtrition (crédito a @haydenrolfe_)'
 source: Instagram Reel
 originUrl: https://www.instagram.com/j.newtrition/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      - 100 mL de leche de almendras sin azúcar
+      - 1 scoop (30g) de proteína en polvo (whey)
+      - 150 g de mango congelado
+      - 150 g de hielo
 adjustments: []
-hasAdjustments: false
 ---
-
-## Ingredientes
-
-- 100 mL de leche de almendras sin azúcar
-- 1 scoop (30g) de proteína en polvo (whey)
-- 150 g de mango congelado
-- 150 g de hielo
 
 ## Método
 

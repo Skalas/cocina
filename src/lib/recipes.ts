@@ -1,7 +1,8 @@
 import type { CollectionEntry } from 'astro:content';
-import { TAG_LABELS } from '../consts';
+import { DATA_FILTERS, TAG_FILTERS, TAG_LABELS } from '../consts';
 
 export type Recipe = CollectionEntry<'recipes'>;
+export type PhotoRecipe = Recipe & { data: { image: string } };
 type RecipeData = Recipe['data'];
 
 export interface Macro {
@@ -56,11 +57,77 @@ export function isApproximate(data: RecipeData): boolean {
   return data.nutritionBasis === 'source_provided_approximate';
 }
 
-/** Compact headline macro for cards: protein wins, calories as fallback. */
-export function headlineMacro(data: RecipeData): string | undefined {
-  if (hasValue(data.protein)) return `${data.protein} g proteína`;
-  if (hasValue(data.calories)) return `${data.calories} kcal`;
-  return undefined;
+export function hasPhoto(recipe: Recipe): recipe is PhotoRecipe {
+  return Boolean(recipe.data.image);
+}
+
+/** Subtle footer facts for index entries: macros when known, otherwise total time. */
+export function compactFacts(data: RecipeData): string[] {
+  const macros = [
+    hasValue(data.protein) ? `${data.protein} g prot` : undefined,
+    hasValue(data.calories) ? `${data.calories} kcal` : undefined,
+  ].filter((fact): fact is string => Boolean(fact));
+  if (macros.length > 0) return macros;
+  return hasValue(data.totalTime) ? [String(data.totalTime)] : [];
+}
+
+export function attribution(data: RecipeData): string {
+  return [data.creator, data.source].filter(Boolean).join(' · ') || 'Receta personal';
+}
+
+export function hasDirectOrigin(data: RecipeData): boolean {
+  return data.originType === 'recipe' && Boolean(data.originUrl);
+}
+
+export function recipeFilterIds(data: RecipeData): string[] {
+  return [
+    ...TAG_FILTERS.filter(({ tags }) => tags.some((tag) => data.tags.includes(tag))).map(({ id }) => id),
+    ...(hasAdjustments(data) ? [DATA_FILTERS.adjusted.id] : []),
+  ];
+}
+
+export function recipeSearchText(recipe: Recipe): string {
+  const { data } = recipe;
+  return foldForSearch(
+    [
+      data.title,
+      data.description,
+      data.creator,
+      data.originalCreator,
+      data.source,
+      ...data.tags,
+      ...data.ingredients.map(({ body }) => body),
+      recipe.body,
+    ]
+      .filter(Boolean)
+      .join(' '),
+  );
+}
+
+const PLAIN_INGREDIENTS_HEADING = /^(?:ingredientes|ingredients)$/i;
+
+/** Ingredient sections titled just "Ingredientes" need no subheading under the column title. */
+export function ingredientSubheading(heading: string): string | undefined {
+  return PLAIN_INGREDIENTS_HEADING.test(heading.trim()) ? undefined : heading;
+}
+
+const INGREDIENT_LINE = /^\s*(?:[-*+]|\d+[.)])\s+(.+)$/;
+
+/** Plain ingredient lines for schema.org `recipeIngredient`. */
+export function ingredientLines(data: RecipeData): string[] {
+  return data.ingredients
+    .flatMap(({ body }) => body.split(/\r?\n/))
+    .map((line) => line.match(INGREDIENT_LINE)?.[1])
+    .filter((line): line is string => Boolean(line))
+    .map((line) => line.replace(/\[([^\]]+)]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').trim())
+    .filter(Boolean);
+}
+
+/** Leading whole number of servings ("4", "4 porciones"), if the vault gives one. */
+export function baseServings(data: RecipeData): number | undefined {
+  const match = String(data.servings ?? '').trim().match(/^(\d+)(?!\d)(?!\s*[-–/.])/);
+  const servings = match ? Number(match[1]) : NaN;
+  return servings > 0 ? servings : undefined;
 }
 
 const SCOPE_UNITS: Record<string, string> = {

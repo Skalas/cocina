@@ -13,6 +13,16 @@ creator: '@thechefoutwest'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DfKy4oRPOTR/
 originType: recipe
+image: /images/recipes/high-protein-pistachio-lava-cake.jpg
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      - 1/2 cup plain Greek yogurt (yogurt griego natural sin azúcar)
+      - 1/2 cup shelled pistachios (pistachos pelados enteros, más extra picados para decorar)
+      - 1/2 cup maple syrup or honey (miel de maple o miel de abeja)
+      - 2 large eggs (huevos grandes)
+      - 2 tsp vanilla extract (extracto de vainilla)
+      - 2 tsp baking powder (polvo para hornear)
 adjustments:
   - heading: Notas
     body: >-
@@ -26,7 +36,6 @@ adjustments:
       - **Ajuste de macros (menos azúcar/carbs):** La receta original lleva 1/2 taza de maple syrup
       (que sube los carbohidratos a 66 g por pastel); puedes reducirlo a 2–3 cdas o sustituir
       parcial/totalmente por alulosa o jarabe monk fruit sin perder estructura.
-hasAdjustments: true
 servings: 2
 totalTime: 7 min
 calories: 497
@@ -34,15 +43,6 @@ protein: 17
 carbs: 66
 fat: 18
 ---
-
-## Ingredientes
-
-- 1/2 cup plain Greek yogurt (yogurt griego natural sin azúcar)
-- 1/2 cup shelled pistachios (pistachos pelados enteros, más extra picados para decorar)
-- 1/2 cup maple syrup or honey (miel de maple o miel de abeja)
-- 2 large eggs (huevos grandes)
-- 2 tsp vanilla extract (extracto de vainilla)
-- 2 tsp baking powder (polvo para hornear)
 
 ## Método
 

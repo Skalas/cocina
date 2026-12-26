@@ -11,6 +11,24 @@ creator: '@mattwest_roadtoaesthetics'
 source: Instagram Reel
 originUrl: https://www.instagram.com/mattwest_roadtoaesthetics/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      ### Main Ingredients:
+
+      * 500g (1 lb) ground chicken
+      * 2 tsp (6g) garlic powder
+      * Salt and black pepper, to taste
+      * 8 small flour tortillas (15-18 cm / 6-7 in)
+      * 50g (½ cup) breadcrumbs
+      * 60g (2 cups) shredded iceberg lettuce
+      ### My McChicken Sauce:
+
+      * 60g (¼ cup) light mayo
+      * ½ tsp (1g) onion powder
+      * ½ tsp (1g) garlic powder
+      * 5ml (1 tsp) lemon juice
+      * ½ tsp (0.5g) dried dill
 adjustments:
   - heading: Notas Importantes
     body: |-
@@ -44,7 +62,6 @@ adjustments:
       * Meal prep: Preparar componentes por separado
       * Antojos fast food: Satisface sin arruinar macros
       * Familia: Receta divertida para compartir
-hasAdjustments: true
 servings: 8
 calories: 198
 protein: 16
@@ -54,24 +71,6 @@ nutritionBasis: source_provided
 nutritionScope: per taco
 nutritionNote: Values reported by the original recipe; not independently verified.
 ---
-
-## Ingredientes
-
-### Main Ingredients:
-
-* 500g (1 lb) ground chicken
-* 2 tsp (6g) garlic powder
-* Salt and black pepper, to taste
-* 8 small flour tortillas (15-18 cm / 6-7 in)
-* 50g (½ cup) breadcrumbs
-* 60g (2 cups) shredded iceberg lettuce
-### My McChicken Sauce:
-
-* 60g (¼ cup) light mayo
-* ½ tsp (1g) onion powder
-* ½ tsp (1g) garlic powder
-* 5ml (1 tsp) lemon juice
-* ½ tsp (0.5g) dried dill
 
 ## Método
 

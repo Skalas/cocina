@@ -10,6 +10,21 @@ creator: '@sarahcattersoncoaching'
 source: Instagram Reel
 originUrl: https://www.instagram.com/sarahcattersoncoaching/
 originType: creator
+ingredients:
+  - heading: Ingredientes
+    body: >-
+      * 40g Protein (cereal milk flavour is 10/10) (of course use any flavour but when I say it's a
+      game changer)
+
+      * 40g Blended Oats (i use instant oats but you can just blend them)
+
+      * 1 Egg
+
+      * Half Tsp Baking Powder
+
+      * Half Tsp Baking Soda
+
+      * 40g 0% Greek yogurt
 adjustments:
   - heading: Tips Importantes
     body: >-
@@ -57,17 +72,7 @@ adjustments:
       * Sabores de proteína: Usar cualquier sabor (cereal milk es top)
       * Toppings: Infinitas opciones de personalización
       * Proteína extra: Agregar 100g Greek yogurt encima
-hasAdjustments: true
 ---
-
-## Ingredientes
-
-* 40g Protein (cereal milk flavour is 10/10) (of course use any flavour but when I say it's a game changer)
-* 40g Blended Oats (i use instant oats but you can just blend them)
-* 1 Egg
-* Half Tsp Baking Powder
-* Half Tsp Baking Soda
-* 40g 0% Greek yogurt
 
 ## Macros (without toppings)
 

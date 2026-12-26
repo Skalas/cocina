@@ -5,8 +5,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import OriginCard from '../components/OriginCard.astro';
 import MacroReadout from '../components/MacroReadout.astro';
 import AdjustmentsPanel from '../components/AdjustmentsPanel.astro';
+import IngredientsPanel from '../components/IngredientsPanel.astro';
 import { SITE } from '../consts';
-import { formatDate, hasAnyMacro, hasValue, recipeSlug, tagLabel, type Recipe } from '../lib/recipes';
+import {
+  baseServings,
+  formatDate,
+  hasAnyMacro,
+  hasValue,
+  ingredientLines,
+  recipeSlug,
+  tagLabel,
+  type Recipe,
+} from '../lib/recipes';
 
 export const getStaticPaths = (async () => {
   const recipes = await getCollection('recipes');
@@ -21,11 +31,18 @@ const { recipe } = Astro.props;
 const { data } = recipe;
 const { Content } = await render(recipe);
 
+const PHOTO_WIDTH = 1200;
+const PHOTO_HEIGHT = 900;
+const servings = baseServings(data);
+const hasIngredients = data.ingredients.length > 0;
+const showMacros = hasAnyMacro(data);
+const recipeIngredient = ingredientLines(data);
+
 const meta = [
   { label: 'Tiempo', value: hasValue(data.totalTime) ? String(data.totalTime) : undefined },
-  { label: 'Porciones', value: hasValue(data.servings) ? String(data.servings) : undefined },
+  { label: 'Porciones', value: hasValue(data.servings) ? String(data.servings) : undefined, scalable: Boolean(servings) },
   { label: 'Actualizada', value: data.updated ? formatDate(data.updated) : undefined },
-].filter((item): item is { label: string; value: string } => Boolean(item.value));
+].filter((item): item is { label: string; value: string; scalable?: boolean } => Boolean(item.value));
 
 const nutrition = hasAnyMacro(data)
   ? {
@@ -48,14 +65,16 @@ const jsonLd = {
   ...(data.created && { datePublished: data.created.toISOString().slice(0, 10) }),
   ...(data.updated && { dateModified: data.updated.toISOString().slice(0, 10) }),
   ...(data.tags.length > 0 && { keywords: data.tags.map(tagLabel).join(', ') }),
+  ...(data.image && { image: [new URL(data.image, SITE.url).toString()] }),
   ...(hasValue(data.servings) && { recipeYield: String(data.servings) }),
+  ...(recipeIngredient.length > 0 && { recipeIngredient }),
   ...(data.originUrl && { isBasedOn: data.originUrl }),
   ...(nutrition && { nutrition }),
 };
 ---
 
-<BaseLayout title={data.title} description={data.description} type="article" jsonLd={jsonLd}>
-  <article class="container-prose pt-6">
+<BaseLayout title={data.title} description={data.description} type="article" jsonLd={jsonLd} image={data.image}>
+  <article class="container-wide pt-6">
     <a
       href="/"
       class="no-print inline-flex min-h-11 items-center text-sm no-underline text-[color:var(--text-muted)] hover:text-[color:var(--link)]"
@@ -63,50 +82,92 @@ const jsonLd = {
       ← Todas las recetas
     </a>
 
-    <header class="mt-4">
-      {data.tags.length > 0 && <p class="eyebrow">{data.tags.map(tagLabel).join(' · ')}</p>}
-      <h1 class="mt-3 break-words font-display text-3xl font-extrabold leading-tight text-[color:var(--text)] sm:text-5xl">
-        {data.title}
-      </h1>
-      <p class="mt-4 font-serif text-lg leading-relaxed text-[color:var(--text-muted)]">{data.description}</p>
+    <header
+      class:list={[
+        'mt-4 print-stack',
+        data.image ? 'grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center' : 'max-w-3xl',
+      ]}
+    >
+      <div class="min-w-0">
+        {data.tags.length > 0 && <p class="eyebrow">{data.tags.map(tagLabel).join(' · ')}</p>}
+        <h1 class="mt-3 break-words font-display text-3xl font-extrabold leading-tight text-[color:var(--text)] sm:text-5xl">
+          {data.title}
+        </h1>
+        <p class="mt-4 font-serif text-lg leading-relaxed text-[color:var(--text-muted)]">{data.description}</p>
 
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-[color:var(--border)] py-3">
-        {
-          meta.length > 0 && (
-            <dl class="flex flex-wrap gap-x-8 gap-y-2">
-              {meta.map(({ label, value }) => (
-                <div>
-                  <dt class="eyebrow">{label}</dt>
-                  <dd class="mt-0.5 font-mono text-sm tabular-nums text-[color:var(--text)]">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          )
-        }
-        <button type="button" class="btn no-print" data-print>Imprimir</button>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-[color:var(--border)] py-3">
+          {
+            meta.length > 0 && (
+              <dl class="flex flex-wrap gap-x-8 gap-y-2">
+                {meta.map(({ label, value, scalable }) => (
+                  <div>
+                    <dt class="eyebrow">{label}</dt>
+                    <dd class="mt-0.5 font-mono text-sm tabular-nums text-[color:var(--text)]">
+                      {scalable ? (
+                        <span data-servings-value data-base={servings}>
+                          {servings}
+                        </span>
+                      ) : (
+                        value
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )
+          }
+          <button type="button" class="btn no-print" data-print>Imprimir</button>
+        </div>
       </div>
+
+      {
+        data.image && (
+          <figure class="min-w-0">
+            <img
+              src={data.image}
+              alt={`Foto de ${data.title}`}
+              width={PHOTO_WIDTH}
+              height={PHOTO_HEIGHT}
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+              class="print-photo aspect-[4/3] w-full border border-[color:var(--border)] object-cover"
+            />
+          </figure>
+        )
+      }
     </header>
 
-    <div class="mt-8 space-y-8">
+    <div class:list={['mt-10 grid items-start gap-6 print-stack', showMacros && 'lg:grid-cols-2']}>
       <OriginCard data={data} />
-      {hasAnyMacro(data) && <MacroReadout data={data} />}
+      {showMacros && <MacroReadout data={data} />}
+    </div>
 
-      <section aria-labelledby="recipe-title">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="recipe-title" class="eyebrow">La receta</h2>
-          <button type="button" class="btn no-print hidden" data-ingredients-reset>
-            Desmarcar ingredientes (<span class="font-mono tabular-nums" data-ingredients-checked>0</span>)
-          </button>
-        </div>
-        <div
-          class="prose mt-4 max-w-none prose-headings:font-display prose-headings:text-[color:var(--text)] prose-p:text-[color:var(--text)] prose-li:text-[color:var(--text)] prose-strong:text-[color:var(--text)] prose-a:text-[color:var(--link)] prose-blockquote:text-[color:var(--text-muted)] prose-blockquote:border-[color:var(--border)] prose-hr:border-[color:var(--border)] prose-th:text-[color:var(--text)] prose-td:text-[color:var(--text)] prose-td:border-[color:var(--border)] prose-li:marker:text-[color:var(--text-muted)]"
-          data-recipe-body
-        >
-          <Content />
-        </div>
-      </section>
+    <div
+      class:list={[
+        'mt-12 grid gap-12 print-stack',
+        hasIngredients && 'lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-10',
+      ]}
+    >
+      {
+        hasIngredients && (
+          <aside class="print-static min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto lg:pr-2">
+            <IngredientsPanel ingredients={data.ingredients} servings={servings} />
+          </aside>
+        )
+      }
 
-      <AdjustmentsPanel adjustments={data.adjustments} />
+      <div class="min-w-0 space-y-12">
+        <section aria-label="Preparación">
+          <div
+            class="recipe-body prose max-w-none prose-headings:font-display prose-headings:text-[color:var(--text)] prose-p:text-[color:var(--text)] prose-li:text-[color:var(--text)] prose-strong:text-[color:var(--text)] prose-a:text-[color:var(--link)] prose-blockquote:text-[color:var(--text-muted)] prose-blockquote:border-[color:var(--border)] prose-hr:border-[color:var(--border)] prose-th:text-[color:var(--text)] prose-td:text-[color:var(--text)] prose-td:border-[color:var(--border)] prose-li:marker:text-[color:var(--text-muted)]"
+          >
+            <Content />
+          </div>
+        </section>
+
+        <AdjustmentsPanel adjustments={data.adjustments} />
+      </div>
     </div>
 
     <a
@@ -119,38 +180,76 @@ const jsonLd = {
 </BaseLayout>
 
 <script>
-  const INGREDIENTS_HEADING = /^(?:ingredientes|ingredients)\b/i;
+  import { findLineQuantities, formatQuantity, scaleQuantity } from '../lib/quantity';
 
-  function ingredientItems(body: HTMLElement): HTMLLIElement[] {
-    const items: HTMLLIElement[] = [];
-    let inIngredients = false;
-    for (const node of [...body.children]) {
-      if (node.tagName === 'H2') inIngredients = INGREDIENTS_HEADING.test(node.textContent?.trim() ?? '');
-      else if (inIngredients) items.push(...node.querySelectorAll('li'));
+  const panel = document.querySelector<HTMLElement>('[data-ingredients]');
+
+  function ownTextNodes(item: HTMLLIElement): Text[] {
+    const walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
+    const nodes: Text[] = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode as Text;
+      if (node.parentElement?.closest('li') === item && node.data.trim()) nodes.push(node);
     }
-    return items.filter((item) => !item.querySelector('ul, ol'));
+    return nodes;
   }
 
-  function setupCookMode() {
-    const body = document.querySelector<HTMLElement>('[data-recipe-body]');
-    const reset = document.querySelector<HTMLButtonElement>('[data-ingredients-reset]');
-    const counter = document.querySelector<HTMLElement>('[data-ingredients-checked]');
-    if (!body) return;
-
-    const checks = ingredientItems(body).map((item) => {
-      const label = document.createElement('span');
-      label.className = 'ingredient-check';
-      label.setAttribute('role', 'checkbox');
-      label.setAttribute('aria-checked', 'false');
-      label.tabIndex = 0;
-      const text = document.createElement('span');
-      text.className = 'ingredient-text';
-      text.append(...item.childNodes);
-      label.append(text);
-      item.append(label);
-      item.classList.add('has-check');
-      return label;
+  function markQuantities(item: HTMLLIElement): HTMLElement[] {
+    const nodes = ownTextNodes(item);
+    const matchesPerNode = findLineQuantities(nodes.map((node) => node.data));
+    const spans: HTMLElement[] = [];
+    nodes.forEach((node, index) => {
+      const matches = matchesPerNode[index];
+      if (matches.length === 0) return;
+      const fragment = document.createDocumentFragment();
+      let cursor = 0;
+      for (const { start, end, token } of matches) {
+        fragment.append(node.data.slice(cursor, start));
+        const span = document.createElement('span');
+        span.className = 'qty';
+        span.dataset.qty = token;
+        span.textContent = token;
+        fragment.append(span);
+        spans.push(span);
+        cursor = end;
+      }
+      fragment.append(node.data.slice(cursor));
+      node.replaceWith(fragment);
     });
+    return spans;
+  }
+
+  function setupScaler(root: HTMLElement, quantities: HTMLElement[]) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-scale]')];
+    const servings = [...document.querySelectorAll<HTMLElement>('[data-servings-value]')];
+    const apply = (factor: number) => {
+      for (const span of quantities) span.textContent = scaleQuantity(span.dataset.qty ?? '', factor);
+      for (const value of servings) value.textContent = formatQuantity(Number(value.dataset.base) * factor, true);
+      for (const button of buttons) button.setAttribute('aria-pressed', String(Number(button.dataset.scale) === factor));
+      root.toggleAttribute('data-scaled', factor !== 1);
+    };
+    for (const button of buttons) button.addEventListener('click', () => apply(Number(button.dataset.scale)));
+  }
+
+  function makeCheckable(item: HTMLLIElement): HTMLElement {
+    const check = document.createElement('span');
+    check.className = 'ingredient-check';
+    check.setAttribute('role', 'checkbox');
+    check.setAttribute('aria-checked', 'false');
+    check.tabIndex = 0;
+    const text = document.createElement('span');
+    text.className = 'ingredient-text';
+    text.append(...item.childNodes);
+    check.append(text);
+    item.append(check);
+    item.classList.add('has-check');
+    return check;
+  }
+
+  function setupChecklist(root: HTMLElement, items: HTMLLIElement[]) {
+    const reset = root.querySelector<HTMLButtonElement>('[data-ingredients-reset]');
+    const counter = root.querySelector<HTMLElement>('[data-ingredients-checked]');
+    const checks = items.filter((item) => !item.querySelector('ul, ol')).map(makeCheckable);
 
     const update = () => {
       const checked = checks.filter((check) => check.getAttribute('aria-checked') === 'true').length;
@@ -179,6 +278,11 @@ const jsonLd = {
     });
   }
 
+  if (panel) {
+    const items = [...panel.querySelectorAll<HTMLLIElement>('.ingredients-md li')];
+    const quantities = items.flatMap(markQuantities);
+    setupScaler(panel, quantities);
+    setupChecklist(panel, items);
+  }
   document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
-  setupCookMode();
 </script>

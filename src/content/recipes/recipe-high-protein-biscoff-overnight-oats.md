@@ -13,23 +13,22 @@ creator: '@ajfoodie (Anna | high protein recipes • meal prep)'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/Df-uAv2oF5z/
 originType: recipe
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      - 40g rolled oats
+      - 150g 0% Greek yoghurt
+      - 20g vanilla protein powder
+      - 60ml semi-skimmed milk
+      - 1 tbsp sugar-free syrup (optional)
+      - 30g Biscoff spread
 adjustments: []
-hasAdjustments: false
 servings: 1
 calories: 517
 protein: 40
 carbs: 52
 fat: 17
 ---
-
-## Ingredientes
-
-- 40g rolled oats
-- 150g 0% Greek yoghurt
-- 20g vanilla protein powder
-- 60ml semi-skimmed milk
-- 1 tbsp sugar-free syrup (optional)
-- 30g Biscoff spread
 
 ## Método
 

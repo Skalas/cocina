@@ -12,34 +12,34 @@ creator: '@j.newtrition'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/Dg5xhypTj3m/
 originType: recipe
+image: /images/recipes/cottage-cheese-pancakes.jpg
+ingredients:
+  - heading: Ingredientes
+    body: |-
+      - 1 cup all-purpose flour
+      - ½ cup cottage cheese (Greek yogurt works too)
+      - 5 eggs
+      - 2 tsp baking powder
+      - ½ tsp vanilla extract
+      - 2 tbsp maple syrup (or agave)
+      - 1 pinch salt
+      - Butter for the pan
+
+      ### Toppings
+      - A scoop of yogurt
+      - Blueberries and raspberries
+      - A drizzle of maple syrup
 adjustments:
   - heading: Notas
     body: >-
       - Nota técnica (solicitada por Miguel, no del creador): sustituir la harina de uso común por
       proteína en polvo; ajustar la consistencia de la masa según la absorción del polvo.
-hasAdjustments: true
 servings: 4
 calories: 255
 protein: 14
 carbs: 33
 fat: 7
 ---
-
-## Ingredientes
-
-- 1 cup all-purpose flour
-- ½ cup cottage cheese (Greek yogurt works too)
-- 5 eggs
-- 2 tsp baking powder
-- ½ tsp vanilla extract
-- 2 tbsp maple syrup (or agave)
-- 1 pinch salt
-- Butter for the pan
-
-### Toppings
-- A scoop of yogurt
-- Blueberries and raspberries
-- A drizzle of maple syrup
 
 ## Método
 

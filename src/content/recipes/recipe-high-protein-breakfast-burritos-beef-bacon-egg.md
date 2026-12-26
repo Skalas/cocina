@@ -12,6 +12,18 @@ creator: '@mattwest_roadtoaesthetics'
 source: Instagram Reel
 originUrl: https://www.instagram.com/mattwest_roadtoaesthetics/
 originType: creator
+ingredients:
+  - heading: Ingredientes (Makes 5 Burritos)
+    body: |-
+      * 400g Extra Lean Beef Mince
+      * 200g Shortcut Bacon
+      * 5 Free-Range Eggs
+      * 300ml Egg Whites
+      * 100g Light Mozzarella
+      * 30g Taco Seasoning
+      * 1 Tbsp Chives
+      * 5 Low Carb Wraps (Woolworths brand)
+      * 50g Nando's Peri Peri Mayo
 adjustments:
   - heading: Notas Importantes
     body: |-
@@ -39,7 +51,6 @@ adjustments:
       * Queso: Cambiar por queso cheddar light o pepper jack
       * Salsa: Usar salsa, guacamole, o different hot sauces
       * Carne: Sustituir por pollo, turkey, o chorizo magro
-hasAdjustments: true
 servings: 5
 calories: 530
 protein: 56
@@ -49,18 +60,6 @@ nutritionBasis: source_provided
 nutritionScope: per burrito
 nutritionNote: Values reported by the original recipe; not independently verified.
 ---
-
-## Ingredientes (Makes 5 Burritos)
-
-* 400g Extra Lean Beef Mince
-* 200g Shortcut Bacon
-* 5 Free-Range Eggs
-* 300ml Egg Whites
-* 100g Light Mozzarella
-* 30g Taco Seasoning
-* 1 Tbsp Chives
-* 5 Low Carb Wraps (Woolworths brand)
-* 50g Nando's Peri Peri Mayo
 
 ## Método
 

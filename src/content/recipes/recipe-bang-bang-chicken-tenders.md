@@ -10,6 +10,25 @@ tags:
   - air-fryer
   - dinner
 source: Instagram
+ingredients:
+  - heading: Ingredients
+    body: |-
+      ### Chicken
+      - 300g chicken tenders (roughly 6)
+      - 1 egg
+      - 30g flour
+      - 50g cornflakes
+      - 1 tsp garlic powder
+      - 1 tsp onion powder
+      - Salt & pepper
+      - 10 sprays cooking oil
+
+      ### Bang Bang Sauce
+      - 100g 0% fat Greek yogurt
+      - 30g sweet chilli sauce
+      - 1 tsp sriracha
+      - 20g honey
+      - 5g extra sweet chilli sauce per tender
 adjustments:
   - heading: Notes
     body: >-
@@ -21,30 +40,10 @@ adjustments:
 
       - **Cooking Tip:** Air-frying at 200°C gives them a perfect crispiness without the need for
       deep frying.
-hasAdjustments: true
 servings: 2
 calories: 477
 protein: 50
 ---
-
-## Ingredients
-
-### Chicken
-- 300g chicken tenders (roughly 6)
-- 1 egg
-- 30g flour
-- 50g cornflakes
-- 1 tsp garlic powder
-- 1 tsp onion powder
-- Salt & pepper
-- 10 sprays cooking oil
-
-### Bang Bang Sauce
-- 100g 0% fat Greek yogurt
-- 30g sweet chilli sauce
-- 1 tsp sriracha
-- 20g honey
-- 5g extra sweet chilli sauce per tender
 
 ## Method
 

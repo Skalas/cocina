@@ -10,14 +10,23 @@ interface Props {
   type?: 'website' | 'article';
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
+  image?: string;
 }
 
-const { title, description: rawDescription = SITE.description, type = 'website', noindex = false, jsonLd } =
-  Astro.props;
+const {
+  title,
+  description: rawDescription = SITE.description,
+  type = 'website',
+  noindex = false,
+  jsonLd,
+  image,
+} = Astro.props;
 const description = clampOnWord(rawDescription, META_DESCRIPTION_MAX);
 
 const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE.tagline}`;
 const canonicalURL = new URL(Astro.url.pathname, SITE.url).toString();
+const imageURL = image ? new URL(image, SITE.url).toString() : undefined;
+const imageAlt = title ? `Foto de ${title}` : undefined;
 const author = { '@type': 'Person', name: SITE.author.name, url: SITE.author.url };
 const structuredData = jsonLd ?? {
   '@context': 'https://schema.org',
@@ -46,10 +55,13 @@ const serializedJsonLd = JSON.stringify(structuredData)
 <meta property="og:site_name" content={SITE.title} />
 <meta property="og:type" content={type} />
 <meta property="og:locale" content={SITE.locale} />
+{imageURL && <meta property="og:image" content={imageURL} />}
+{imageURL && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
 
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content={imageURL ? 'summary_large_image' : 'summary'} />
 <meta name="twitter:site" content={`@${SITE.author.twitter}`} />
 <meta name="twitter:title" content={title ?? SITE.title} />
 <meta name="twitter:description" content={description} />
+{imageURL && <meta name="twitter:image" content={imageURL} />}
 
 <script type="application/ld+json" set:html={serializedJsonLd} />
