@@ -13,7 +13,7 @@ source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DY-9wvsP3iK/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==
 originType: recipe
 image: /images/recipes/healthy-low-ingredient-protein-cookies.jpg
-imageKind: real
+imageKind: reference
 ingredients:
   - heading: Ingredients
     body: |-

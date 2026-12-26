@@ -14,7 +14,7 @@ source: Instagram
 originUrl: https://www.instagram.com/reel/DbOlnJ-BlkI/
 originType: recipe
 image: /images/recipes/garlic-cottage-cheese-naan.jpg
-imageKind: real
+imageKind: reference
 ingredients:
   - heading: Ingredientes (for 24 Naans)
     body: |-

@@ -16,7 +16,7 @@ source: Instagram Reel
 originUrl: https://www.instagram.com/reel/C71IJMuSDHr/
 originType: recipe
 image: /images/recipes/high-protein-tortilla-cinnamon-rolls.jpg
-imageKind: real
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

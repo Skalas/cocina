@@ -13,7 +13,7 @@ source: Instagram Reel
 originUrl: https://www.instagram.com/reel/Dgu3Hy4qCXM/
 originType: recipe
 image: /images/recipes/red-wine-braised-beef-pie.jpg
-imageKind: real
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

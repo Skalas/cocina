@@ -10,7 +10,7 @@ source: Facebook Reel
 originUrl: https://www.facebook.com/share/r/1F5mSqC7uG/
 originType: recipe
 image: /images/recipes/fideo-seco-tres-chiles.jpg
-imageKind: real
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

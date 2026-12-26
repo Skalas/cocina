@@ -13,7 +13,7 @@ source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DNFKcglTzS0/
 originType: recipe
 image: /images/recipes/high-protein-breakfast-burritos-beef-bacon-egg.jpg
-imageKind: real
+imageKind: reference
 ingredients:
   - heading: Ingredientes (Makes 5 Burritos)
     body: |-

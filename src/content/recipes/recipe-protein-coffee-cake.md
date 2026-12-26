@@ -14,7 +14,7 @@ source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DYs8KH0TzGE/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==
 originType: recipe
 image: /images/recipes/protein-coffee-cake.jpg
-imageKind: real
+imageKind: reference
 ingredients:
   - heading: Ingredients
     body: |-

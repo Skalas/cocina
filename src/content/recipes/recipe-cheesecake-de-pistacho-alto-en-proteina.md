@@ -11,7 +11,7 @@ source: Instagram Reel
 originUrl: https://www.instagram.com/reel/Dc9ydxWJv0-/
 originType: recipe
 image: /images/recipes/cheesecake-de-pistacho-alto-en-proteina.jpg
-imageKind: real
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

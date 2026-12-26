@@ -13,7 +13,7 @@ source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DPPWTquDq2B/
 originType: recipe
 image: /images/recipes/pepperoni-pizza-hot-pockets.jpg
-imageKind: real
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: |-

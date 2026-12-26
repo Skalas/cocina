@@ -16,7 +16,7 @@ source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DfXU52DlGI3/
 originType: recipe
 image: /images/recipes/low-calorie-high-protein-chocolate-brownie-banana-bread.jpg
-imageKind: real
+imageKind: reference
 ingredients:
   - heading: Ingredientes
     body: >-
