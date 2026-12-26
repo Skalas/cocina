@@ -15,7 +15,6 @@ creator: '@abagatorr'
 source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DghmhaIBIAq/
 originType: recipe
-image: /images/recipes/protein-cinnamon-rolls.jpg
 ingredients:
   - heading: Ingredientes
     body: >-
