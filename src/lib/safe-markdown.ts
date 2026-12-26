@@ -30,7 +30,7 @@ function safeHref(url: string): string | undefined {
 function renderInline(text: string): string {
   return escapeHtml(text)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, '$1<em>$2</em>')
     .replace(/(^|\s)_([^_]+)_(?=\s|[.,;:]|$)/g, '$1<em>$2</em>')
     .replace(/\[([^\]]+)]\(([^)\s]+)\)/g, (match, label: string, url: string) => {

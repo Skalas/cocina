@@ -143,7 +143,10 @@ const jsonLd = {
       label.setAttribute('role', 'checkbox');
       label.setAttribute('aria-checked', 'false');
       label.tabIndex = 0;
-      label.append(...item.childNodes);
+      const text = document.createElement('span');
+      text.className = 'ingredient-text';
+      text.append(...item.childNodes);
+      label.append(text);
       item.append(label);
       item.classList.add('has-check');
       return label;
