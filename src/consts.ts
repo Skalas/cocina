@@ -55,6 +55,12 @@ export const TAG_LABELS: Record<string, string> = {
   snack: 'Snack',
 };
 
+/** Honest labels for illustrative photos until a real one replaces them in the vault. */
+export const REFERENCE_PHOTO = {
+  tag: 'Ref. visual',
+  caption: 'Referencia visual · se reemplaza con foto real al cocinarla',
+} as const;
+
 export const PORTION_SCALES = [
   { factor: 0.5, label: '½×' },
   { factor: 1, label: '1×' },

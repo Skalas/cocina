@@ -12,8 +12,8 @@ tags:
 creator: '@karastevensfitness'
 originalCreator: '@laurennicole_la'
 source: Instagram Reel
-originUrl: https://www.instagram.com/karastevensfitness/
-originType: creator
+originUrl: https://www.instagram.com/reel/DN3Y0tDUj-r/
+originType: recipe
 ingredients:
   - heading: Ingredientes Originales
     body: |-

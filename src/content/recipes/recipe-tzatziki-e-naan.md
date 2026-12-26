@@ -9,8 +9,10 @@ tags:
   - dinner
 creator: Rosa María Umaña via @tirmagno
 source: Instagram Reel
-originUrl: https://www.instagram.com/tirmagno/
-originType: creator
+originUrl: https://www.instagram.com/reel/C4iFSQNIgG6/
+originType: recipe
+image: /images/recipes/tzatziki-e-naan.jpg
+imageKind: real
 ingredients:
   - heading: Ingredientes
     body: |-

@@ -9,6 +9,11 @@ import sharp from 'sharp';
 const vaultRoot = process.env.VAULT_PATH ?? join(homedir(), 'Documents', 'Obsidian Vault');
 const sourceDirectory = join(vaultRoot, 'library', 'recipes');
 const sourceImageDirectory = join(sourceDirectory, 'images');
+/** Ordered by precedence: a real dish photo always overrides an illustrative reference photo. */
+const IMAGE_TIERS = [
+  { kind: 'real', directory: sourceImageDirectory },
+  { kind: 'reference', directory: join(sourceImageDirectory, 'reference') },
+];
 const targetDirectory = new URL('../src/content/recipes/', import.meta.url);
 const targetImageDirectory = new URL('../public/images/recipes/', import.meta.url);
 const PUBLIC_IMAGE_PATH = '/images/recipes';
@@ -223,7 +228,7 @@ function parseNote(fileName, source) {
   return { frontmatter: load(frontmatterMatch[1]) ?? {}, rawBody: source.slice(frontmatterMatch[0].length) };
 }
 
-function normalizeRecipe(fileName, { frontmatter, rawBody }, imagePath) {
+function normalizeRecipe(fileName, { frontmatter, rawBody }, image) {
   const title =
     frontmatter.title ?? toStringArray(frontmatter.aliases)[0] ?? firstMatch(rawBody, [/^#\s+(.+)$/m]);
   if (!title) throw new Error(`${fileName}: could not determine a title`);
@@ -258,7 +263,8 @@ function normalizeRecipe(fileName, { frontmatter, rawBody }, imagePath) {
     updated: frontmatter.updated ?? frontmatter.created ?? frontmatter.date,
     tags: normalizeTags(frontmatter),
     ...extractOrigin(frontmatter, rawBody),
-    image: imagePath,
+    image: image?.path,
+    imageKind: image?.kind,
     ingredients,
     adjustments,
     servings: frontmatter.servings,
@@ -276,17 +282,25 @@ function normalizeRecipe(fileName, { frontmatter, rawBody }, imagePath) {
   return `---\n${yaml}\n---\n\n${recipeBody}\n`;
 }
 
-function findImage(slug, availableImages) {
-  return IMAGE_EXTENSIONS.map((extension) => `${slug}${extension}`).find((name) => availableImages.has(name));
-}
-
-async function listSourceImages() {
+async function listFiles(directory) {
   try {
-    return new Set(await readdir(sourceImageDirectory));
+    return new Set(await readdir(directory));
   } catch (error) {
     if (error.code === 'ENOENT') return new Set();
     throw error;
   }
+}
+
+async function listSourceImages() {
+  return Promise.all(IMAGE_TIERS.map(async (tier) => ({ ...tier, files: await listFiles(tier.directory) })));
+}
+
+function findImage(slug, imageTiers) {
+  for (const { kind, directory, files } of imageTiers) {
+    const name = IMAGE_EXTENSIONS.map((extension) => `${slug}${extension}`).find((file) => files.has(file));
+    if (name) return { kind, path: join(directory, name) };
+  }
+  return undefined;
 }
 
 const ENCODERS = {
@@ -297,11 +311,11 @@ const ENCODERS = {
 };
 
 /** Re-encode instead of copying: auto-orients and drops all EXIF/GPS/camera metadata. */
-async function syncImage(slug, sourceName) {
-  const extension = extname(sourceName).toLowerCase();
+async function syncImage(slug, sourcePath) {
+  const extension = extname(sourcePath).toLowerCase();
   const targetName = `${slug}${extension}`;
   const encode = ENCODERS[extension];
-  const image = sharp(join(sourceImageDirectory, sourceName)).rotate();
+  const image = sharp(sourcePath).rotate();
   await encode(image).toFile(fileURLToPath(new URL(targetName, targetImageDirectory)));
   return targetName;
 }
@@ -324,23 +338,29 @@ await mkdir(targetDirectory, { recursive: true });
 await mkdir(targetImageDirectory, { recursive: true });
 const files = (await readdir(sourceDirectory)).filter((file) => file.endsWith('.md')).sort();
 assertUniqueSlugs(files);
-const availableImages = await listSourceImages();
+const imageTiers = await listSourceImages();
 const syncedImages = new Set();
+const imageKindCounts = Object.fromEntries(IMAGE_TIERS.map(({ kind }) => [kind, 0]));
 
 for (const fileName of files) {
   const source = await readFile(join(sourceDirectory, fileName), 'utf8');
   const slug = recipeSlug(fileName);
   const note = parseNote(fileName, source);
-  const sourceImage = findImage(slug, availableImages);
-  const imageName = sourceImage ? await syncImage(slug, sourceImage) : undefined;
-  if (imageName) syncedImages.add(imageName);
-  const imagePath = imageName ? `${PUBLIC_IMAGE_PATH}/${imageName}` : undefined;
-  await writeFile(new URL(fileName, targetDirectory), normalizeRecipe(fileName, note, imagePath), 'utf8');
+  const sourceImage = findImage(slug, imageTiers);
+  let image;
+  if (sourceImage) {
+    const imageName = await syncImage(slug, sourceImage.path);
+    syncedImages.add(imageName);
+    imageKindCounts[sourceImage.kind] += 1;
+    image = { path: `${PUBLIC_IMAGE_PATH}/${imageName}`, kind: sourceImage.kind };
+  }
+  await writeFile(new URL(fileName, targetDirectory), normalizeRecipe(fileName, note, image), 'utf8');
 }
 const removed = await removeStaleRecipes(new Set(files));
 const removedImages = await removeStaleImages(syncedImages);
 
 console.log(
-  `Synced ${files.length} recipes (${syncedImages.size} with photo) from ${sourceDirectory} ` +
+  `Synced ${files.length} recipes (${imageKindCounts.real} real photos, ${imageKindCounts.reference} reference) ` +
+    `from ${sourceDirectory} ` +
     `(removed ${removed} stale recipes, ${removedImages} stale images)`,
 );

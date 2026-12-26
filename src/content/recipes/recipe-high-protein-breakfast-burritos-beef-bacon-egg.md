@@ -10,8 +10,10 @@ tags:
   - high-protein
 creator: '@mattwest_roadtoaesthetics'
 source: Instagram Reel
-originUrl: https://www.instagram.com/mattwest_roadtoaesthetics/
-originType: creator
+originUrl: https://www.instagram.com/reel/DNFKcglTzS0/
+originType: recipe
+image: /images/recipes/high-protein-breakfast-burritos-beef-bacon-egg.jpg
+imageKind: real
 ingredients:
   - heading: Ingredientes (Makes 5 Burritos)
     body: |-

@@ -14,6 +14,7 @@ source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DfKy4oRPOTR/
 originType: recipe
 image: /images/recipes/high-protein-pistachio-lava-cake.jpg
+imageKind: real
 ingredients:
   - heading: Ingredientes
     body: |-

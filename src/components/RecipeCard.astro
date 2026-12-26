@@ -1,4 +1,5 @@
 ---
+import { REFERENCE_PHOTO } from '../consts';
 import {
   attribution,
   compactFacts,
@@ -49,6 +50,11 @@ const facts = compactFacts(data);
       <p class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[color:var(--text-muted)]">
         {hasAdjustments(data) && <span class="badge badge-accent">Con ajustes</span>}
         <span class="min-w-0 break-words">{attribution(data)}</span>
+        {
+          data.imageKind === 'reference' && (
+            <span class="font-mono text-[0.7rem] text-[color:var(--text-muted)]">· {REFERENCE_PHOTO.tag}</span>
+          )
+        }
       </p>
 
       <h3 class="mt-2 font-display text-xl font-bold leading-tight">

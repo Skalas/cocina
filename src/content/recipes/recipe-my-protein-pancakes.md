@@ -8,8 +8,8 @@ tags:
   - high-protein
 creator: '@sarahcattersoncoaching'
 source: Instagram Reel
-originUrl: https://www.instagram.com/sarahcattersoncoaching/
-originType: creator
+originUrl: https://www.instagram.com/reel/DGxuJymM86z/
+originType: recipe
 ingredients:
   - heading: Ingredientes
     body: >-

@@ -14,6 +14,7 @@ source: Instagram Reel
 originUrl: https://www.instagram.com/reel/Dg-QWwxKemg/
 originType: recipe
 image: /images/recipes/blueberry-baked-oats.jpg
+imageKind: real
 ingredients:
   - heading: Ingredientes
     body: |-

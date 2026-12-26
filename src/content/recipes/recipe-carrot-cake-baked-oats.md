@@ -12,6 +12,7 @@ source: Facebook Reel
 originUrl: https://www.facebook.com/share/r/19RQPfQTMP/
 originType: recipe
 image: /images/recipes/carrot-cake-baked-oats.jpg
+imageKind: real
 ingredients:
   - heading: Ingredientes
     body: |-

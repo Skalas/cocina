@@ -13,6 +13,7 @@ source: Instagram Reel
 originUrl: https://www.instagram.com/reel/DdjOAALzKcg/
 originType: recipe
 image: /images/recipes/kickass-lasagna.jpg
+imageKind: real
 ingredients:
   - heading: Ingredientes
     body: |-

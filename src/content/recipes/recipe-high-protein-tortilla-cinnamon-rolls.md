@@ -13,8 +13,10 @@ tags:
   - breakfast
 creator: '@coconutandbliss'
 source: Instagram Reel
-originUrl: https://www.instagram.com/coconutandbliss/
-originType: creator
+originUrl: https://www.instagram.com/reel/C71IJMuSDHr/
+originType: recipe
+image: /images/recipes/high-protein-tortilla-cinnamon-rolls.jpg
+imageKind: real
 ingredients:
   - heading: Ingredientes
     body: |-

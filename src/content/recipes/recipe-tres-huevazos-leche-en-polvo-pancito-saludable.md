@@ -13,8 +13,8 @@ tags:
   - bread
 creator: '@dondaviking'
 source: Instagram Reel
-originUrl: https://www.instagram.com/dondaviking/
-originType: creator
+originUrl: https://www.instagram.com/reel/DXe6px-jnIX/
+originType: recipe
 ingredients:
   - heading: Ingredientes
     body: |-

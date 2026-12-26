@@ -6,7 +6,7 @@ import OriginCard from '../components/OriginCard.astro';
 import MacroReadout from '../components/MacroReadout.astro';
 import AdjustmentsPanel from '../components/AdjustmentsPanel.astro';
 import IngredientsPanel from '../components/IngredientsPanel.astro';
-import { SITE } from '../consts';
+import { REFERENCE_PHOTO, SITE } from '../consts';
 import {
   baseServings,
   formatDate,
@@ -133,6 +133,11 @@ const jsonLd = {
               fetchpriority="high"
               class="print-photo aspect-[4/3] w-full border border-[color:var(--border)] object-cover"
             />
+            {data.imageKind === 'reference' && (
+              <figcaption class="mt-2 font-mono text-[0.7rem] text-[color:var(--text-muted)]">
+                {REFERENCE_PHOTO.caption}
+              </figcaption>
+            )}
           </figure>
         )
       }

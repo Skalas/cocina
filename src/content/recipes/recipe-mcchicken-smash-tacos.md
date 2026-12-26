@@ -9,8 +9,8 @@ tags:
   - high-protein
 creator: '@mattwest_roadtoaesthetics'
 source: Instagram Reel
-originUrl: https://www.instagram.com/mattwest_roadtoaesthetics/
-originType: creator
+originUrl: https://www.instagram.com/reel/DPVktYNEeqG/
+originType: recipe
 ingredients:
   - heading: Ingredientes
     body: |-

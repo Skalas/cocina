@@ -10,8 +10,10 @@ tags:
   - high-protein
 creator: '@fairfiteats'
 source: Instagram Reel
-originUrl: https://www.instagram.com/fairfiteats/
-originType: creator
+originUrl: https://www.instagram.com/reel/DPPWTquDq2B/
+originType: recipe
+image: /images/recipes/pepperoni-pizza-hot-pockets.jpg
+imageKind: real
 ingredients:
   - heading: Ingredientes
     body: |-

@@ -13,6 +13,7 @@ source: Facebook Reel
 originUrl: https://www.facebook.com/reel/808990488678749
 originType: recipe
 image: /images/recipes/cloud-cream-cheese-greek-yoghurt.jpg
+imageKind: real
 ingredients:
   - heading: Ingredientes
     body: |-

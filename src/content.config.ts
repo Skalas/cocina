@@ -21,6 +21,7 @@ const recipes = defineCollection({
     originUrl: z.url({ protocol: /^https?$/ }).optional(),
     originType: z.enum(['recipe', 'creator']).optional(),
     image: z.string().regex(/^\/images\/recipes\/[\w-]+\.(?:webp|jpe?g|png)$/).optional(),
+    imageKind: z.enum(['real', 'reference']).optional(),
     ingredients: markdownSections,
     adjustments: markdownSections,
     servings: quantity,

@@ -11,6 +11,7 @@ source: Facebook Reel
 originUrl: https://www.facebook.com/share/r/1DbTYWKqvX/
 originType: recipe
 image: /images/recipes/low-sugar-high-protein-cookie-dough-balls.jpg
+imageKind: real
 ingredients:
   - heading: Ingredientes
     body: |-

@@ -10,8 +10,8 @@ tags:
   - high-protein
 creator: '@fernandagilg'
 source: Instagram Reel
-originUrl: https://www.instagram.com/fernandagilg/
-originType: creator
+originUrl: https://www.instagram.com/reel/DM_i64UvxUg/
+originType: recipe
 ingredients:
   - heading: Ingredientes
     body: |-
